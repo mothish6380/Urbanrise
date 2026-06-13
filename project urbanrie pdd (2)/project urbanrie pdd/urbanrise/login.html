@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Urbanrise</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; margin: 0;
+            background: url('Urbanrise-The-World-of-Joy.jpg') no-repeat center center fixed;
+            background-size: cover; font-family: 'Outfit', sans-serif;
+            padding: 1rem 0; /* Add some padding so it doesn't stick to the top on short screens */
+        }
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(15,23,42,0.88), rgba(30,41,59,0.92));
+            backdrop-filter: blur(14px); z-index: 0;
+        }
+        .login-card {
+            position: relative; z-index: 1;
+            background: rgba(30,41,59,0.92); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 24px;
+            padding: 2.5rem; width: 100%; max-width: 420px;
+            box-shadow: 0 25px 60px -12px rgba(0,0,0,0.6);
+            text-align: center; animation: slideUp 0.6s ease-out;
+            max-height: 95vh; overflow-y: auto; /* Handle scrolling for signup form */
+        }
+        /* Custom Scrollbar for login card */
+        .login-card::-webkit-scrollbar { width: 6px; }
+        .login-card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+        @keyframes slideUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+        .login-icon {
+            width:70px; height:70px; border-radius:20px;
+            background: linear-gradient(135deg, var(--primary), #4facfe);
+            display:flex; align-items:center; justify-content:center;
+            margin: 0 auto 1.2rem; font-size:2rem; color:white;
+            box-shadow: 0 8px 25px rgba(79,172,254,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+        .login-title { color:white; font-size:1.6rem; margin:0 0 0.3rem; font-weight:700; letter-spacing:2px; }
+        .login-subtitle { color:var(--text-muted); font-size:0.9rem; margin:0 0 1.8rem; }
+
+        .input-group { margin-bottom:1.2rem; text-align:left; }
+        .input-group label { display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:0.4rem; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; }
+        .input-wrapper { position:relative; }
+        .input-wrapper i.field-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:1.1rem; transition:color 0.3s; }
+        .input-wrapper input { width:100%; padding:13px 16px 13px 42px; background:rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.08); border-radius:12px; color:white; font-size:0.95rem; font-family:'Outfit',sans-serif; outline:none; transition:all 0.3s; }
+        .input-wrapper input:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(79,172,254,0.15); }
+
+        .login-btn { width:100%; padding:14px; background:linear-gradient(135deg,var(--primary),#4facfe); color:white; border:none; border-radius:12px; font-size:1rem; font-weight:600; font-family:'Outfit',sans-serif; cursor:pointer; transition:all 0.3s; display:flex; justify-content:center; align-items:center; gap:8px; }
+        .login-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 10px 25px -8px rgba(79,172,254,0.5); }
+        .login-btn:disabled { opacity:0.6; cursor:not-allowed; }
+        .spinner { width:18px; height:18px; border:2px solid rgba(255,255,255,0.3); border-top-color:white; border-radius:50%; animation:spin 0.6s linear infinite; display:none; }
+        @keyframes spin { to { transform:rotate(360deg); } }
+
+        #msgError { color:var(--danger); background:rgba(255,59,48,0.08); border:1px solid rgba(255,59,48,0.15); border-radius:8px; padding:0.7rem; font-size:0.85rem; margin-bottom:1rem; display:none; }
+        #msgSuccess { color:var(--success); background:rgba(52,199,89,0.08); border:1px solid rgba(52,199,89,0.15); border-radius:8px; padding:0.7rem; font-size:0.85rem; margin-bottom:1rem; display:none; }
+
+        .toggle-link { margin-top:1.5rem; font-size:0.88rem; color:var(--text-muted); }
+        .toggle-link a { color:var(--primary); font-weight:600; text-decoration:none; }
+
+        .step { display:none; animation:fadeIn 0.4s ease; }
+        .step.active { display:block; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+    </style>
+</head>
+<body>
+<div class="overlay"></div>
+<div class="login-card">
+    <div class="login-icon"><i class="ph-fill ph-buildings"></i></div>
+    <h1 class="login-title">URBANRISE</h1>
+    <p class="login-subtitle" id="subtitle">Sign in to your account</p>
+
+    <div id="msgError"><i class="ph ph-warning-circle"></i> <span id="errText"></span></div>
+    <div id="msgSuccess"><i class="ph ph-check-circle"></i> <span id="sucText"></span></div>
+
+    <!-- Login Form -->
+    <div class="step active" id="loginStep">
+        <div class="input-group">
+            <label>Email Address</label>
+            <div class="input-wrapper">
+                <input type="email" id="loginEmail" placeholder="Enter email address" autofocus>
+                <i class="ph ph-envelope field-icon"></i>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <div class="input-wrapper">
+                <input type="password" id="loginPassword" placeholder="Enter password">
+                <i class="ph ph-lock-key field-icon"></i>
+            </div>
+            <div style="text-align: right; margin-top: 0.5rem;">
+                <a href="#" onclick="showForgotPassword()" style="color: var(--primary); font-size: 0.85rem; text-decoration: none;">Forgot Password?</a>
+            </div>
+        </div>
+
+        <button class="login-btn" id="loginBtn" onclick="doLogin()">
+            <div class="spinner" id="loginSpin"></div>
+            <span id="loginBtnTxt">Sign In</span>
+            <i class="ph ph-sign-in" id="loginBtnIco"></i>
+        </button>
+    </div>
+
+    <!-- Forgot Password Form -->
+    <div class="step" id="forgotPasswordStep">
+        <h3 style="color: white; margin-bottom: 1.5rem;">Reset Password</h3>
+        
+        <!-- Step 1: Email for OTP -->
+        <div id="forgotSectionEmail">
+            <div class="input-group">
+                <label>Registered Email</label>
+                <div class="input-wrapper">
+                    <input type="email" id="forgotEmail" placeholder="Enter your registered email">
+                    <i class="ph ph-envelope field-icon"></i>
+                </div>
+            </div>
+            <button class="login-btn" id="forgotSendOtpBtn" onclick="forgotSendOtp()">
+                <div class="spinner" id="forgotSendOtpSpin"></div>
+                <span id="forgotSendOtpBtnTxt">Send OTP</span>
+                <i class="ph ph-paper-plane-tilt" id="forgotSendOtpBtnIco"></i>
+            </button>
+            <button class="btn-secondary" onclick="showLogin()" style="width: 100%; margin-top: 10px;">Back to Login</button>
+        </div>
+
+        <!-- Step 2: Verify OTP -->
+        <div id="forgotSectionOtp" style="display: none;">
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">An OTP has been sent to your email.</p>
+            <div class="input-group">
+                <label>Enter OTP</label>
+                <div class="input-wrapper">
+                    <input type="text" id="forgotOtp" placeholder="6-digit OTP" maxlength="6">
+                    <i class="ph ph-password field-icon"></i>
+                </div>
+            </div>
+            <button class="login-btn" id="forgotVerifyOtpBtn" onclick="forgotVerifyOtp()">
+                <div class="spinner" id="forgotVerifyOtpSpin"></div>
+                <span id="forgotVerifyOtpBtnTxt">Verify OTP</span>
+                <i class="ph ph-check-circle" id="forgotVerifyOtpBtnIco"></i>
+            </button>
+        </div>
+
+        <!-- Step 3: New Password -->
+        <div id="forgotSectionNewPass" style="display: none;">
+            <div class="input-group">
+                <label>New Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="forgotNewPassword" placeholder="Enter new password">
+                    <i class="ph ph-lock-key field-icon"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="forgotConfirmPassword" placeholder="Confirm new password">
+                    <i class="ph ph-lock-key field-icon"></i>
+                </div>
+            </div>
+            <button class="login-btn" id="forgotResetBtn" onclick="forgotResetPassword()">
+                <div class="spinner" id="forgotResetSpin"></div>
+                <span id="forgotResetBtnTxt">Reset Password</span>
+                <i class="ph ph-floppy-disk" id="forgotResetBtnIco"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="step" id="signupStep">
+        
+        <!-- Step 1: Email for OTP -->
+        <div id="signupSectionEmail">
+            <div class="input-group">
+                <label>Email Address</label>
+                <div class="input-wrapper">
+                    <input type="email" id="signupEmail" placeholder="Enter your email to verify">
+                    <i class="ph ph-envelope field-icon"></i>
+                </div>
+            </div>
+            <button class="login-btn" id="sendOtpBtn" onclick="sendOtp()">
+                <div class="spinner" id="sendOtpSpin"></div>
+                <span id="sendOtpBtnTxt">Send OTP</span>
+                <i class="ph ph-paper-plane-tilt" id="sendOtpBtnIco"></i>
+            </button>
+        </div>
+
+        <!-- Step 2: Verify OTP -->
+        <div id="signupSectionOtp" style="display: none;">
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">An OTP has been sent to your email.</p>
+            <div class="input-group">
+                <label>Enter OTP</label>
+                <div class="input-wrapper">
+                    <input type="text" id="signupOtp" placeholder="6-digit OTP" maxlength="6">
+                    <i class="ph ph-password field-icon"></i>
+                </div>
+            </div>
+            <button class="login-btn" id="verifyOtpBtn" onclick="verifyOtp()">
+                <div class="spinner" id="verifyOtpSpin"></div>
+                <span id="verifyOtpBtnTxt">Verify OTP</span>
+                <i class="ph ph-check-circle" id="verifyOtpBtnIco"></i>
+            </button>
+        </div>
+
+        <!-- Step 3: Setup Profile -->
+        <div id="signupSectionProfile" style="display: none;">
+            <div class="input-group">
+                <label>Full Name</label>
+                <div class="input-wrapper">
+                    <input type="text" id="signupName" placeholder="Enter your full name">
+                    <i class="ph ph-user field-icon"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="signupPassword" placeholder="Create password">
+                    <i class="ph ph-lock-key field-icon"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm password">
+                    <i class="ph ph-lock-key field-icon"></i>
+                </div>
+            </div>
+
+            <button class="login-btn" id="signupBtn" onclick="completeSignup()">
+                <div class="spinner" id="signupSpin"></div>
+                <span id="signupBtnTxt">Complete Registration</span>
+                <i class="ph ph-user-plus" id="signupBtnIco"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <div class="toggle-link">
+        <span id="toggleTxt">New user? </span>
+        <a href="#" id="toggleLink">Create Account</a>
+    </div>
+    
+    <div style="text-align: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Are you a resident with an issue?</p>
+        <a href="complaint.html" style="color: var(--primary); text-decoration: none; font-weight: 500; font-size: 0.95rem;"><i class="ph ph-wrench"></i> Submit a Complaint</a>
+    </div>
+</div>
+
+<script>
+    let isSignup = false;
+
+    // Initialize local users if empty
+    if (!localStorage.getItem('users')) {
+        const defaultUser = { username: 'admin@urbanrise.com', password: 'admin123', name: 'Admin', phone: '' };
+        localStorage.setItem('users', JSON.stringify([defaultUser]));
+    }
+
+    document.getElementById('toggleLink').addEventListener('click', e => {
+        e.preventDefault();
+        isSignup = !isSignup;
+        clearMsgs();
+        
+        // Reset signup sections
+        document.getElementById('signupSectionEmail').style.display = 'block';
+        document.getElementById('signupSectionOtp').style.display = 'none';
+        document.getElementById('signupSectionProfile').style.display = 'none';
+        document.getElementById('signupEmail').value = '';
+        document.getElementById('signupOtp').value = '';
+        document.getElementById('signupName').value = '';
+        document.getElementById('signupPassword').value = '';
+        document.getElementById('signupConfirmPassword').value = '';
+
+        if (isSignup) {
+            document.getElementById('subtitle').innerText = 'Create a new account';
+            document.getElementById('toggleTxt').innerText = 'Already have an account? ';
+            document.getElementById('toggleLink').innerText = 'Sign In';
+            document.getElementById('loginStep').classList.remove('active');
+            document.getElementById('signupStep').classList.add('active');
+        } else {
+            document.getElementById('subtitle').innerText = 'Sign in to your account';
+            document.getElementById('toggleTxt').innerText = 'New user? ';
+            document.getElementById('toggleLink').innerText = 'Create Account';
+            document.getElementById('signupStep').classList.remove('active');
+            document.getElementById('loginStep').classList.add('active');
+        }
+    });
+
+    function clearMsgs() {
+        document.getElementById('msgError').style.display = 'none';
+        document.getElementById('msgSuccess').style.display = 'none';
+    }
+    function showErr(msg) { document.getElementById('errText').innerText = msg; document.getElementById('msgError').style.display = 'block'; }
+    function showSuc(msg) { document.getElementById('sucText').innerText = msg; document.getElementById('msgSuccess').style.display = 'block'; }
+
+    function setBusy(btnId,spId,txtId,icoId,busy,txt) {
+        document.getElementById(spId).style.display = busy?'block':'none';
+        document.getElementById(txtId).innerText = txt;
+        document.getElementById(icoId).style.display = busy?'none':'';
+        document.getElementById(btnId).disabled = busy;
+    }
+
+    function doLogin() {
+        clearMsgs();
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        const pass = document.getElementById('loginPassword').value.trim();
+
+        if (!email || !pass) { showErr('Please enter both email and password.'); return; }
+
+        setBusy('loginBtn','loginSpin','loginBtnTxt','loginBtnIco', true, 'Signing In...');
+
+        setTimeout(() => {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+            const userExists = users.find(u => u.username === email);
+            if (!userExists) {
+                showErr('Email not found. Please create an account to continue.');
+                setBusy('loginBtn','loginSpin','loginBtnTxt','loginBtnIco', false, 'Sign In');
+                return;
+            }
+
+            if (userExists.password !== pass) {
+                showErr('Incorrect password. Please try again.');
+                setBusy('loginBtn','loginSpin','loginBtnTxt','loginBtnIco', false, 'Sign In');
+                return;
+            }
+
+            // Success
+            localStorage.setItem('token', 'fake-jwt-token-12345');
+            localStorage.setItem('role', 'admin');
+            localStorage.setItem('username', userExists.username);
+            localStorage.setItem('fullname', userExists.name || '');
+            localStorage.setItem('phone', userExists.phone || '');
+            showSuc('Verified! Redirecting...');
+            setTimeout(() => window.location.href = 'index.html', 1000);
+        }, 500);
+    }
+
+    // --- Signup Flow ---
+    
+    let currentSignupEmail = '';
+
+    async function sendOtp() {
+        clearMsgs();
+        const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+        if (!email || !email.includes('@')) {
+            showErr('Please enter a valid email address.');
+            return;
+        }
+
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        if (users.find(u => u.username === email)) {
+            showErr('Email already registered. Please sign in instead.');
+            return;
+        }
+
+        setBusy('sendOtpBtn','sendOtpSpin','sendOtpBtnTxt','sendOtpBtnIco', true, 'Sending...');
+
+        try {
+            const res = await fetch('/api/send-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email })
+            });
+            const data = await res.json();
+            
+            if (res.ok) {
+                showSuc(data.message || 'OTP Sent!');
+                currentSignupEmail = email;
+                document.getElementById('signupSectionEmail').style.display = 'none';
+                document.getElementById('signupSectionOtp').style.display = 'block';
+                document.getElementById('signupOtp').focus();
+            } else {
+                showErr(data.message || 'Failed to send OTP.');
+            }
+        } catch(e) {
+            showErr('Cannot connect to server. Please ensure backend is running.');
+        } finally {
+            setBusy('sendOtpBtn','sendOtpSpin','sendOtpBtnTxt','sendOtpBtnIco', false, 'Send OTP');
+        }
+    }
+
+    async function verifyOtp() {
+        clearMsgs();
+        const otp = document.getElementById('signupOtp').value.trim();
+        if (!otp) {
+            showErr('Please enter the OTP.');
+            return;
+        }
+
+        setBusy('verifyOtpBtn','verifyOtpSpin','verifyOtpBtnTxt','verifyOtpBtnIco', true, 'Verifying...');
+
+        try {
+            const res = await fetch('/api/verify-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: currentSignupEmail, otp: otp })
+            });
+            const data = await res.json();
+            
+            if (res.ok) {
+                showSuc('OTP Verified successfully!');
+                document.getElementById('signupSectionOtp').style.display = 'none';
+                document.getElementById('signupSectionProfile').style.display = 'block';
+                document.getElementById('signupName').focus();
+            } else {
+                showErr(data.message || 'Invalid OTP.');
+            }
+        } catch(e) {
+            showErr('Cannot connect to server.');
+        } finally {
+            setBusy('verifyOtpBtn','verifyOtpSpin','verifyOtpBtnTxt','verifyOtpBtnIco', false, 'Verify OTP');
+        }
+    }
+
+    function completeSignup() {
+        clearMsgs();
+        const name = document.getElementById('signupName').value.trim();
+        const pass = document.getElementById('signupPassword').value.trim();
+        const confirmPass = document.getElementById('signupConfirmPassword').value.trim();
+
+        if (!name || !pass || !confirmPass) {
+            showErr('Please fill in all fields.');
+            return;
+        }
+
+        if (pass !== confirmPass) {
+            showErr('Passwords do not match.');
+            return;
+        }
+
+        setBusy('signupBtn','signupSpin','signupBtnTxt','signupBtnIco', true, 'Completing...');
+
+        setTimeout(() => {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Save new user
+            users.push({ username: currentSignupEmail, name: name, phone: '', password: pass });
+            localStorage.setItem('users', JSON.stringify(users));
+
+            showSuc('Account created successfully! You can now log in.');
+            
+            // Switch to login view and prefill email
+            setTimeout(() => {
+                document.getElementById('toggleLink').click();
+                document.getElementById('loginEmail').value = currentSignupEmail;
+                document.getElementById('loginPassword').value = '';
+                setBusy('signupBtn','signupSpin','signupBtnTxt','signupBtnIco', false, 'Complete Registration');
+            }, 1500);
+        }, 800);
+    }
+
+    let currentForgotEmail = '';
+
+    function showForgotPassword() {
+        document.getElementById('loginStep').classList.remove('active');
+        document.getElementById('signupStep').classList.remove('active');
+        document.getElementById('forgotPasswordStep').classList.add('active');
+        document.getElementById('headerTitle').innerText = 'Password Recovery';
+        document.getElementById('headerSubtitle').innerText = 'Verify your email to reset your password.';
+        document.getElementById('toggleWrapper').style.display = 'none';
+        
+        // Reset forgot password views
+        document.getElementById('forgotSectionEmail').style.display = 'block';
+        document.getElementById('forgotSectionOtp').style.display = 'none';
+        document.getElementById('forgotSectionNewPass').style.display = 'none';
+        document.getElementById('forgotEmail').value = document.getElementById('loginEmail').value;
+        clearMsgs();
+    }
+
+    function showLogin() {
+        document.getElementById('forgotPasswordStep').classList.remove('active');
+        document.getElementById('signupStep').classList.remove('active');
+        document.getElementById('loginStep').classList.add('active');
+        document.getElementById('headerTitle').innerText = 'Welcome Back';
+        document.getElementById('headerSubtitle').innerText = 'Please sign in to your account';
+        document.getElementById('toggleWrapper').style.display = 'block';
+        clearMsgs();
+    }
+
+    async function forgotSendOtp() {
+        clearMsgs();
+        const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+        
+        if (!email) {
+            showErr('Please enter your registered email.');
+            return;
+        }
+
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        const userExists = users.find(u => u.username.toLowerCase() === email);
+        if (!userExists) {
+            showErr('Email not found. Please check your spelling or sign up.');
+            return;
+        }
+
+        setBusy('forgotSendOtpBtn','forgotSendOtpSpin','forgotSendOtpBtnTxt','forgotSendOtpBtnIco', true, 'Sending...');
+
+        try {
+            const res = await fetch('/api/send-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email })
+            });
+            const data = await res.json();
+            
+            if (res.ok) {
+                showSuc('OTP Sent! Check your inbox.');
+                currentForgotEmail = email;
+                document.getElementById('forgotSectionEmail').style.display = 'none';
+                document.getElementById('forgotSectionOtp').style.display = 'block';
+                document.getElementById('forgotOtp').focus();
+            } else {
+                showErr(data.message || 'Failed to send OTP.');
+            }
+        } catch(e) {
+            showErr('Cannot connect to server.');
+        } finally {
+            setBusy('forgotSendOtpBtn','forgotSendOtpSpin','forgotSendOtpBtnTxt','forgotSendOtpBtnIco', false, 'Send OTP');
+        }
+    }
+
+    async function forgotVerifyOtp() {
+        clearMsgs();
+        const otp = document.getElementById('forgotOtp').value.trim();
+        if (!otp) {
+            showErr('Please enter the OTP.');
+            return;
+        }
+
+        setBusy('forgotVerifyOtpBtn','forgotVerifyOtpSpin','forgotVerifyOtpBtnTxt','forgotVerifyOtpBtnIco', true, 'Verifying...');
+
+        try {
+            const res = await fetch('/api/verify-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: currentForgotEmail, otp: otp })
+            });
+            const data = await res.json();
+            
+            if (res.ok) {
+                showSuc('OTP Verified!');
+                document.getElementById('forgotSectionOtp').style.display = 'none';
+                document.getElementById('forgotSectionNewPass').style.display = 'block';
+                document.getElementById('forgotNewPassword').focus();
+            } else {
+                showErr(data.message || 'Invalid OTP.');
+            }
+        } catch(e) {
+            showErr('Cannot connect to server.');
+        } finally {
+            setBusy('forgotVerifyOtpBtn','forgotVerifyOtpSpin','forgotVerifyOtpBtnTxt','forgotVerifyOtpBtnIco', false, 'Verify OTP');
+        }
+    }
+
+    function forgotResetPassword() {
+        clearMsgs();
+        const newPass = document.getElementById('forgotNewPassword').value.trim();
+        const confirmPass = document.getElementById('forgotConfirmPassword').value.trim();
+
+        if (!newPass || !confirmPass) {
+            showErr('Please fill in both password fields.');
+            return;
+        }
+
+        if (newPass !== confirmPass) {
+            showErr('Passwords do not match.');
+            return;
+        }
+
+        setBusy('forgotResetBtn','forgotResetSpin','forgotResetBtnTxt','forgotResetBtnIco', true, 'Resetting...');
+
+        setTimeout(() => {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.username.toLowerCase() === currentForgotEmail);
+            
+            if (userIndex !== -1) {
+                users[userIndex].password = newPass;
+                localStorage.setItem('users', JSON.stringify(users));
+                showSuc('Password reset successful! You can now log in.');
+                setTimeout(() => {
+                    showLogin();
+                    document.getElementById('loginEmail').value = currentForgotEmail;
+                    document.getElementById('loginPassword').value = '';
+                }, 1500);
+            } else {
+                showErr('Error: User not found in local storage.');
+            }
+            setBusy('forgotResetBtn','forgotResetSpin','forgotResetBtnTxt','forgotResetBtnIco', false, 'Reset Password');
+        }, 800);
+    }
+
+    document.getElementById('loginPassword').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+    document.getElementById('loginEmail').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+    document.getElementById('signupEmail').addEventListener('keydown', e => { if(e.key==='Enter') sendOtp(); });
+    document.getElementById('signupOtp').addEventListener('keydown', e => { if(e.key==='Enter') verifyOtp(); });
+    document.getElementById('forgotEmail').addEventListener('keydown', e => { if(e.key==='Enter') forgotSendOtp(); });
+    document.getElementById('forgotOtp').addEventListener('keydown', e => { if(e.key==='Enter') forgotVerifyOtp(); });
+    document.getElementById('forgotConfirmPassword').addEventListener('keydown', e => { if(e.key==='Enter') forgotResetPassword(); });
+
+    // Handle toggle link properly for header text
+    document.getElementById('toggleLink').addEventListener('click', function(e) {
+        if(document.getElementById('signupStep').classList.contains('active')) {
+            document.getElementById('headerTitle').innerText = 'Create Account';
+            document.getElementById('headerSubtitle').innerText = 'Join UrbanRise community';
+        } else {
+            document.getElementById('headerTitle').innerText = 'Welcome Back';
+            document.getElementById('headerSubtitle').innerText = 'Please sign in to your account';
+        }
+    });
+</script>
+</body>
+</html>

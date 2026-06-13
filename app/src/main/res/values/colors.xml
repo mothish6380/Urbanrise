@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Web Theme Colors -->
+    <color name="bg_base">#020617</color>
+    <color name="sidebar_bg">#A60F172A</color> <!-- 65% opacity -->
+    <color name="card_bg">#801E293B</color> <!-- 50% opacity -->
+    <color name="card_hover">#B3334155</color> <!-- 70% opacity -->
+    
+    <color name="text_main">#f8fafc</color>
+    <color name="text_muted">#94a3b8</color>
+    
+    <color name="primary">#84cc16</color>
+    <color name="primary_dark">#65a30d</color>
+    <color name="secondary">#65a30d</color>
+    
+    <color name="success">#10b981</color>
+    <color name="success_bg">#2610B981</color> <!-- 15% opacity -->
+    
+    <color name="warning">#f59e0b</color>
+    <color name="warning_bg">#26F59E0B</color> <!-- 15% opacity -->
+    
+    <color name="danger">#ef4444</color>
+    <color name="danger_bg">#26EF4444</color> <!-- 15% opacity -->
+    
+    <color name="border">#14FFFFFF</color> <!-- 8% opacity white -->
+    
+    <!-- Standard Material Colors mapped to custom -->
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+</resources>

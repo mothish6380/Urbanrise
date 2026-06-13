@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/buildingsFragment"
+        android:icon="@android:drawable/ic_dialog_map"
+        android:title="Buildings" />
+    <item
+        android:id="@+id/staffFragment"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Staff" />
+    <item
+        android:id="@+id/guestPassFragment"
+        android:icon="@android:drawable/ic_menu_camera"
+        android:title="Guests" />
+    <item
+        android:id="@+id/complaintsFragment"
+        android:icon="@android:drawable/ic_dialog_alert"
+        android:title="Complaints" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@android:drawable/ic_menu_info_details"
+        android:title="Profile" />
+</menu>
