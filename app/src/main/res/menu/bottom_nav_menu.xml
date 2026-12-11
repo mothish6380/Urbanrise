@@ -5,9 +5,9 @@
         android:icon="@android:drawable/ic_dialog_map"
         android:title="Buildings" />
     <item
-        android:id="@+id/staffFragment"
-        android:icon="@android:drawable/ic_menu_myplaces"
-        android:title="Staff" />
+        android:id="@+id/attendanceFragment"
+        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:title="Attendance" />
     <item
         android:id="@+id/guestPassFragment"
         android:icon="@android:drawable/ic_menu_camera"

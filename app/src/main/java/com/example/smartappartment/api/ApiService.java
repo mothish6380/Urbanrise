@@ -4,6 +4,7 @@ import com.example.smartappartment.models.Block;
 import com.example.smartappartment.models.Complaint;
 import com.example.smartappartment.models.GenericResponse;
 import com.example.smartappartment.models.GuestPass;
+import com.example.smartappartment.models.House;
 import com.example.smartappartment.models.LoginResponse;
 import com.example.smartappartment.models.OtpRequest;
 import com.example.smartappartment.models.Staff;
@@ -32,12 +33,21 @@ public interface ApiService {
     @GET("api/blocks")
     Call<List<Block>> getBlocks();
 
+    @GET("api/blocks/{bid}/houses")
+    Call<List<House>> getBlockHouses(@Path("bid") String bid);
+
+    @PUT("api/houses/{hid}")
+    Call<House> updateHouse(@Path("hid") String hid, @Body House house);
+
     // Staff
     @GET("api/staff")
     Call<List<Staff>> getStaff();
 
     @GET("api/staff")
     Call<List<Staff>> getStaffByCategoryAndDate(@Query("category") String category, @Query("date") String date);
+
+    @GET("api/staff")
+    Call<List<Staff>> getStaffByDate(@Query("date") String date);
 
     @POST("api/staff")
     Call<Staff> createStaff(@Body Staff staff);

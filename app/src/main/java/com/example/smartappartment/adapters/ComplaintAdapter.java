@@ -24,26 +24,22 @@ public class ComplaintAdapter extends RecyclerView.Adapter<ComplaintAdapter.Comp
     @NonNull
     @Override
     public ComplaintViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        ItemComplaintBinding binding = ItemComplaintBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
+        ItemComplaintBinding binding = ItemComplaintBinding.inflate(LayoutInflater.from(parent.getContext()), parent,
+                false);
         return new ComplaintViewHolder(binding);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ComplaintViewHolder holder, int position) {
         Complaint complaint = complaintList.get(position);
-        holder.binding.tvTitle.setText(complaint.getTitle());
+        holder.binding.tvTitle.setText(complaint.getCategory() + " Issue");
         holder.binding.tvCategory.setText(complaint.getCategory());
-        holder.binding.tvResidentInfo.setText("Unit " + complaint.getUnit() + " • " + complaint.getResident());
-        holder.binding.tvSeverity.setText(complaint.getSeverity());
+        holder.binding.tvResidentInfo.setText("Unit " + complaint.getApartmentNumber() + " • " + complaint.getName());
+        holder.binding.tvSeverity.setText("Medium"); // Default severity
         holder.binding.tvStatus.setText(complaint.getStatus());
-        holder.binding.tvDate.setText(complaint.getDate());
-        
-        String assignee = complaint.getAssignedStaff();
-        if (assignee != null && !assignee.isEmpty()) {
-            holder.binding.tvAssignee.setText("Assigned: " + assignee);
-        } else {
-            holder.binding.tvAssignee.setText("Assigned: Unassigned");
-        }
+        holder.binding.tvDate.setText(complaint.getCreatedAt());
+
+        holder.binding.tvAssignee.setText("Assigned: Unassigned");
     }
 
     @Override

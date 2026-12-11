@@ -26,7 +26,7 @@ class Block(Base):
 class House(Base):
     __tablename__ = "houses"
     id = Column(String, primary_key=True, index=True)
-    block_id = Column(String, index=True)
+    block_id = Column(String, primary_key=True, index=True)
     floor = Column(String)
     owner = Column(String)
     type = Column(String)
@@ -34,9 +34,23 @@ class House(Base):
     agreement = Column(String)
     rent = Column(String)
     dues = Column(Integer)
+    email = Column(String, default=None)
+    phone = Column(String, default=None)
 
     def to_dict(self):
-        return {"id": self.id, "block_id": self.block_id, "floor": self.floor, "owner": self.owner, "type": self.type, "count": self.count, "agreement": self.agreement, "rent": self.rent, "dues": self.dues}
+        return {
+            "id": self.id,
+            "block_id": self.block_id,
+            "floor": self.floor,
+            "owner": self.owner,
+            "type": self.type,
+            "count": self.count,
+            "agreement": self.agreement,
+            "rent": self.rent,
+            "dues": self.dues,
+            "email": self.email,
+            "phone": self.phone
+        }
 
 class Staff(Base):
     __tablename__ = "staff"

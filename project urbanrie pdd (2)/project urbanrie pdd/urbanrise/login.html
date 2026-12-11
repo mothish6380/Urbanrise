@@ -173,42 +173,15 @@
 
     <!-- Signup Form -->
     <div class="step" id="signupStep">
-        
-        <!-- Step 1: Email for OTP -->
-        <div id="signupSectionEmail">
+        <div id="signupSectionProfile">
             <div class="input-group">
                 <label>Email Address</label>
                 <div class="input-wrapper">
-                    <input type="email" id="signupEmail" placeholder="Enter your email to verify">
+                    <input type="email" id="signupEmail" placeholder="Enter your email">
                     <i class="ph ph-envelope field-icon"></i>
                 </div>
             </div>
-            <button class="login-btn" id="sendOtpBtn" onclick="sendOtp()">
-                <div class="spinner" id="sendOtpSpin"></div>
-                <span id="sendOtpBtnTxt">Send OTP</span>
-                <i class="ph ph-paper-plane-tilt" id="sendOtpBtnIco"></i>
-            </button>
-        </div>
 
-        <!-- Step 2: Verify OTP -->
-        <div id="signupSectionOtp" style="display: none;">
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">An OTP has been sent to your email.</p>
-            <div class="input-group">
-                <label>Enter OTP</label>
-                <div class="input-wrapper">
-                    <input type="text" id="signupOtp" placeholder="6-digit OTP" maxlength="6">
-                    <i class="ph ph-password field-icon"></i>
-                </div>
-            </div>
-            <button class="login-btn" id="verifyOtpBtn" onclick="verifyOtp()">
-                <div class="spinner" id="verifyOtpSpin"></div>
-                <span id="verifyOtpBtnTxt">Verify OTP</span>
-                <i class="ph ph-check-circle" id="verifyOtpBtnIco"></i>
-            </button>
-        </div>
-
-        <!-- Step 3: Setup Profile -->
-        <div id="signupSectionProfile" style="display: none;">
             <div class="input-group">
                 <label>Full Name</label>
                 <div class="input-wrapper">
@@ -239,7 +212,6 @@
                 <i class="ph ph-user-plus" id="signupBtnIco"></i>
             </button>
         </div>
-
     </div>
 
     <div class="toggle-link">
@@ -268,11 +240,8 @@
         clearMsgs();
         
         // Reset signup sections
-        document.getElementById('signupSectionEmail').style.display = 'block';
-        document.getElementById('signupSectionOtp').style.display = 'none';
-        document.getElementById('signupSectionProfile').style.display = 'none';
+        document.getElementById('signupSectionProfile').style.display = 'block';
         document.getElementById('signupEmail').value = '';
-        document.getElementById('signupOtp').value = '';
         document.getElementById('signupName').value = '';
         document.getElementById('signupPassword').value = '';
         document.getElementById('signupConfirmPassword').value = '';
@@ -342,15 +311,37 @@
         }, 500);
     }
 
-    // --- Signup Flow ---
-    
-    let currentSignupEmail = '';
-
-    async function sendOtp() {
+    function completeSignup() {
         clearMsgs();
         const email = document.getElementById('signupEmail').value.trim().toLowerCase();
-        if (!email || !email.includes('@')) {
+        const name = document.getElementById('signupName').value.trim();
+        const pass = document.getElementById('signupPassword').value.trim();
+        const confirmPass = document.getElementById('signupConfirmPassword').value.trim();
+
+        if (!email || !name || !pass || !confirmPass) {
+            showErr('Please fill in all fields.');
+            return;
+        }
+
+        const emailParts = email.split('@');
+        const validLocalPart = emailParts.length === 2
+            && emailParts[0].length > 0
+            && /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/i.test(emailParts[0])
+            && !emailParts[0].startsWith('.')
+            && !emailParts[0].endsWith('.')
+            && !emailParts[0].includes('..');
+        const validDomain = emailParts.length === 2
+            && emailParts[1].split('.').length > 1
+            && emailParts[1].split('.').every(
+                label => label.length > 0 && /^[a-z0-9-]+$/i.test(label)
+            );
+        if (!validLocalPart || !validDomain) {
             showErr('Please enter a valid email address.');
+            return;
+        }
+
+        if (pass !== confirmPass) {
+            showErr('Passwords do not match.');
             return;
         }
 
@@ -360,88 +351,11 @@
             return;
         }
 
-        setBusy('sendOtpBtn','sendOtpSpin','sendOtpBtnTxt','sendOtpBtnIco', true, 'Sending...');
-
-        try {
-            const res = await fetch('/api/send-otp', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: email })
-            });
-            const data = await res.json();
-            
-            if (res.ok) {
-                showSuc(data.message || 'OTP Sent!');
-                currentSignupEmail = email;
-                document.getElementById('signupSectionEmail').style.display = 'none';
-                document.getElementById('signupSectionOtp').style.display = 'block';
-                document.getElementById('signupOtp').focus();
-            } else {
-                showErr(data.message || 'Failed to send OTP.');
-            }
-        } catch(e) {
-            showErr('Cannot connect to server. Please ensure backend is running.');
-        } finally {
-            setBusy('sendOtpBtn','sendOtpSpin','sendOtpBtnTxt','sendOtpBtnIco', false, 'Send OTP');
-        }
-    }
-
-    async function verifyOtp() {
-        clearMsgs();
-        const otp = document.getElementById('signupOtp').value.trim();
-        if (!otp) {
-            showErr('Please enter the OTP.');
-            return;
-        }
-
-        setBusy('verifyOtpBtn','verifyOtpSpin','verifyOtpBtnTxt','verifyOtpBtnIco', true, 'Verifying...');
-
-        try {
-            const res = await fetch('/api/verify-otp', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: currentSignupEmail, otp: otp })
-            });
-            const data = await res.json();
-            
-            if (res.ok) {
-                showSuc('OTP Verified successfully!');
-                document.getElementById('signupSectionOtp').style.display = 'none';
-                document.getElementById('signupSectionProfile').style.display = 'block';
-                document.getElementById('signupName').focus();
-            } else {
-                showErr(data.message || 'Invalid OTP.');
-            }
-        } catch(e) {
-            showErr('Cannot connect to server.');
-        } finally {
-            setBusy('verifyOtpBtn','verifyOtpSpin','verifyOtpBtnTxt','verifyOtpBtnIco', false, 'Verify OTP');
-        }
-    }
-
-    function completeSignup() {
-        clearMsgs();
-        const name = document.getElementById('signupName').value.trim();
-        const pass = document.getElementById('signupPassword').value.trim();
-        const confirmPass = document.getElementById('signupConfirmPassword').value.trim();
-
-        if (!name || !pass || !confirmPass) {
-            showErr('Please fill in all fields.');
-            return;
-        }
-
-        if (pass !== confirmPass) {
-            showErr('Passwords do not match.');
-            return;
-        }
-
         setBusy('signupBtn','signupSpin','signupBtnTxt','signupBtnIco', true, 'Completing...');
 
         setTimeout(() => {
-            const users = JSON.parse(localStorage.getItem('users') || '[]');
-            
             // Save new user
-            users.push({ username: currentSignupEmail, name: name, phone: '', password: pass });
+            users.push({ username: email, name: name, phone: '', password: pass });
             localStorage.setItem('users', JSON.stringify(users));
 
             showSuc('Account created successfully! You can now log in.');
@@ -449,7 +363,7 @@
             // Switch to login view and prefill email
             setTimeout(() => {
                 document.getElementById('toggleLink').click();
-                document.getElementById('loginEmail').value = currentSignupEmail;
+                document.getElementById('loginEmail').value = email;
                 document.getElementById('loginPassword').value = '';
                 setBusy('signupBtn','signupSpin','signupBtnTxt','signupBtnIco', false, 'Complete Registration');
             }, 1500);
@@ -598,8 +512,7 @@
 
     document.getElementById('loginPassword').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
     document.getElementById('loginEmail').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
-    document.getElementById('signupEmail').addEventListener('keydown', e => { if(e.key==='Enter') sendOtp(); });
-    document.getElementById('signupOtp').addEventListener('keydown', e => { if(e.key==='Enter') verifyOtp(); });
+    document.getElementById('signupEmail').addEventListener('keydown', e => { if(e.key==='Enter') completeSignup(); });
     document.getElementById('forgotEmail').addEventListener('keydown', e => { if(e.key==='Enter') forgotSendOtp(); });
     document.getElementById('forgotOtp').addEventListener('keydown', e => { if(e.key==='Enter') forgotVerifyOtp(); });
     document.getElementById('forgotConfirmPassword').addEventListener('keydown', e => { if(e.key==='Enter') forgotResetPassword(); });

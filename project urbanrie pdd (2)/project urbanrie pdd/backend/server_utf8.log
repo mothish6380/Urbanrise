@@ -1,0 +1,401 @@
+﻿ * Serving Flask app 'main'
+ * Debug mode: on
+python : WARNING: This is a 
+development server. Do not 
+use it in a production 
+deployment. Use a 
+production WSGI server 
+instead.
+At line:1 char:1
++ python main.py > 
+server.log 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~
+    + CategoryInfo          
+    : NotSpecified: (WARNI  
+  NG: This i...server ins   
+ tead.:String) [], Remot    
+eException
+    + FullyQualifiedErrorId 
+    : NativeCommandError
+ 
+ * Running on all addresses 
+(0.0.0.0)
+ * Running on 
+http://127.0.0.1:8000
+ * Running on 
+http://192.168.1.17:8000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 113-476-773
+[EMAIL] OTP sent successfully to mothishmothish2005@gmail.com
+192.168.1.3 - - 
+[30/Jul/2026 21:50:46] 
+"POST /api/send-otp 
+HTTP/1.1" 200 -
+192.168.1.3 - - 
+[30/Jul/2026 21:51:01] 
+"POST /api/verify-otp 
+HTTP/1.1" 200 -
+192.168.1.3 - - 
+[30/Jul/2026 21:51:01] "GET 
+/api/blocks HTTP/1.1" 200 -
+192.168.1.3 - - 
+[30/Jul/2026 21:51:11] "GET 
+/api/staff HTTP/1.1" 200 -
+192.168.1.3 - - 
+[30/Jul/2026 21:51:13] "GET 
+/api/guests HTTP/1.1" 200 -
+192.168.1.3 - - 
+[30/Jul/2026 21:51:14] "GET 
+/api/complaints HTTP/1.1" 
+200 -
+192.168.1.3 - - 
+[30/Jul/2026 21:53:13] "GET 
+/api/blocks HTTP/1.1" 200 -
+192.168.1.3 - - 
+[30/Jul/2026 21:53:15] "GET 
+/api/blocks HTTP/1.1" 200 -
+192.168.1.3 - - 
+[30/Jul/2026 21:53:19] "GET 
+/api/complaints HTTP/1.1" 
+200 -
+192.168.1.3 - - 
+[30/Jul/2026 21:53:22] "GET 
+/api/guests HTTP/1.1" 200 -
+C:\Users\mothi\Desktop\simat
+s pdd\project urbanrie pdd 
+(2)\project urbanrie 
+pdd\backend\main.py:362: 
+SAWarning: Column 
+'guest_passes.id' is marked 
+as a member of the primary 
+key for table 
+'guest_passes', but has no 
+Python-side or server-side 
+default generator 
+indicated, nor does it 
+indicate 
+'autoincrement=True' or 
+'nullable=True', and no 
+explicit value is passed.  
+Primary key columns 
+typically may not store 
+NULL.
+  db.add(g); db.commit(); 
+db.refresh(g)
+192.168.1.3 - - 
+[30/Jul/2026 21:53:39] 
+"POST /api/guests HTTP/1.1" 
+500 -
+Traceback (most recent call 
+last):
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\engine\base.py", 
+line 1969, in 
+_exec_single_context
+    self.dialect.do_execute(
+    ^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\engine\default.py", 
+line 952, in do_execute
+    
+cursor.execute(statement, 
+parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+^^^^^^^^^^^^^
+sqlite3.IntegrityError: NOT 
+NULL constraint failed: 
+guest_passes.id
+
+The above exception was the 
+direct cause of the 
+following exception:
+
+Traceback (most recent call 
+last):
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\fla
+sk\app.py", line 1498, in 
+__call__
+    return 
+self.wsgi_app(environ, 
+start_response)
+           ~~~~~~~~~~~~~^^^^
+^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\fla
+sk\app.py", line 1476, in 
+wsgi_app
+    response = 
+self.handle_exception(e)
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\fla
+sk_cors\extension.py", line 
+178, in wrapped_function
+    return cors_after_reques
+t(app.make_response(f(*args,
+ **kwargs)))
+                            
+                    
+~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\fla
+sk\app.py", line 1473, in 
+wsgi_app
+    response = 
+self.full_dispatch_request()
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\fla
+sk\app.py", line 882, in 
+full_dispatch_request
+    rv = self.handle_user_ex
+ception(e)
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\fla
+sk_cors\extension.py", line 
+178, in wrapped_function
+    return cors_after_reques
+t(app.make_response(f(*args,
+ **kwargs)))
+                            
+                    
+~^^^^^^^^^^^^^^^^^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\fla
+sk\app.py", line 880, in 
+full_dispatch_request
+    rv = 
+self.dispatch_request()
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\fla
+sk\app.py", line 865, in 
+dispatch_request
+    return self.ensure_sync(
+self.view_functions[rule.end
+point])(**view_args)  # 
+type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\mothi\Deskt
+op\simats pdd\project 
+urbanrie pdd (2)\project 
+urbanrie 
+pdd\backend\main.py", line 
+213, in decorated
+    return f(current_user, 
+*args, **kwargs)
+  File "C:\Users\mothi\Deskt
+op\simats pdd\project 
+urbanrie pdd (2)\project 
+urbanrie 
+pdd\backend\main.py", line 
+362, in create_guest
+    db.add(g); db.commit(); 
+db.refresh(g)
+               ~~~~~~~~~^^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\session.py", 
+line 2034, in commit
+    
+trans.commit(_to_root=True)
+    
+~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, 
+in commit
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\state_changes.py
+", line 137, in _go
+    ret_value = fn(self, 
+*arg, **kw)
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\session.py", 
+line 1315, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, 
+in _prepare_impl
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\state_changes.py
+", line 137, in _go
+    ret_value = fn(self, 
+*arg, **kw)
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\session.py", 
+line 1290, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\session.py", 
+line 4352, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\session.py", 
+line 4487, in _flush
+    with 
+util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\util\langhelpers.py"
+, line 122, in __exit__
+    raise exc_value.with_tra
+ceback(exc_tb)
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\session.py", 
+line 4448, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\unitofwork.py", 
+line 465, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\unitofwork.py", 
+line 641, in execute
+    util.preloaded.orm_persi
+stence.save_obj(
+    ^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\persistence.py",
+ line 94, in save_obj
+    _emit_insert_statements(
+    ^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\orm\persistence.py",
+ line 1234, in 
+_emit_insert_statements
+    result = 
+connection.execute(
+    
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\engine\base.py", 
+line 1421, in execute
+    return meth(
+    
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\sql\elements.py", 
+line 526, in 
+_execute_on_connection
+    return connection._execu
+te_clauseelement(
+    
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\engine\base.py", 
+line 1643, in 
+_execute_clauseelement
+    ret = 
+self._execute_context(
+    
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\engine\base.py", 
+line 1848, in 
+_execute_context
+    return 
+self._exec_single_context(
+    
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\engine\base.py", 
+line 1988, in 
+_exec_single_context
+    self._handle_dbapi_excep
+tion(
+    ^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\engine\base.py", 
+line 2365, in 
+_handle_dbapi_exception
+    raise sqlalchemy_excepti
+on.with_traceback(exc_info[2
+]) from e
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\engine\base.py", 
+line 1969, in 
+_exec_single_context
+    self.dialect.do_execute(
+    ^
+  File "C:\Users\mothi\AppDa
+ta\Local\Programs\Python\Pyt
+hon313\Lib\site-packages\sql
+alchemy\engine\default.py", 
+line 952, in do_execute
+    
+cursor.execute(statement, 
+parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+^^^^^^^^^^^^^
+sqlalchemy.exc.IntegrityErro
+r: (sqlite3.IntegrityError) 
+NOT NULL constraint failed: 
+guest_passes.id
+[SQL: INSERT INTO 
+guest_passes (guest, email, 
+phone, unit, owner, 
+from_loc, gate, 
+"entryTime", "validDate", 
+code, status, photo) VALUES 
+(?, ?, ?, ?, ?, ?, ?, ?, ?, 
+?, ?, ?)]
+[parameters: ('moth', 
+'nithish8778433@gmail.com', 
+'6380304060', '101', None, 
+None, None, None, None, 
+'3861', 'Active', None)]
+(Background on this error 
+at: https://sqlalche.me/e/20
+/gkpj)

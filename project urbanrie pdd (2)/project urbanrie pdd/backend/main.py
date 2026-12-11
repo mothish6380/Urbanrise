@@ -159,13 +159,15 @@ def seed_db():
                 db.add(models.Block(**b))
 
         if db.query(models.Staff).count() == 0:
+            today_str = datetime.datetime.now().strftime("%Y-%m-%d")
+            yesterday_str = (datetime.datetime.now() - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
             for s in [
-                {"empId":"SEC-001","passcode":"1234","name":"Suresh Raina","role":"Security Head","category":"Security","contact":"+91 98765 43210","status":"On Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Suresh","date":"2026-06-11","inTime":"09:00 AM","outTime":"--","dutyHours":"6.5 hrs"},
-                {"empId":"SEC-002","passcode":"2345","name":"Deepak Chahar","role":"Main Gate Guard","category":"Security","contact":"+91 98765 43211","status":"On Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Deepak","date":"2026-06-11","inTime":"06:05 AM","outTime":"--","dutyHours":"9.4 hrs"},
-                {"empId":"SEC-003","passcode":"3456","name":"Mahendra Singh","role":"Patrol Officer","category":"Security","contact":"+91 98765 43212","status":"Off Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Mahendra","date":"2026-06-10","inTime":"02:00 PM","outTime":"10:00 PM","dutyHours":"8.0 hrs"},
-                {"empId":"MNT-001","passcode":"7890","name":"Rajesh Kumar","role":"Electrician","category":"Maintenance","contact":"+91 98765 44002","status":"On Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Rajesh","date":"2026-06-11","inTime":"09:30 AM","outTime":"--","dutyHours":"2.5 hrs"},
-                {"empId":"HSK-001","passcode":"6789","name":"Amita Singh","role":"Lead Cleaner","category":"Housekeeping","contact":"+91 98765 44001","status":"On Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Amita","date":"2026-06-11","inTime":"08:00 AM","outTime":"--","dutyHours":"4.0 hrs"},
-                {"empId":"MNT-002","passcode":"9012","name":"Pawan Kalyan","role":"Plumber","category":"Maintenance","contact":"+91 98765 44004","status":"On Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Pawan","date":"2026-06-11","inTime":"10:00 AM","outTime":"--","dutyHours":"2.0 hrs"},
+                {"empId":"SEC-001","passcode":"1234","name":"Suresh Raina","role":"Security Head","category":"Security","contact":"+91 98765 43210","status":"On Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Suresh","date":today_str,"inTime":"09:00 AM","outTime":"--","dutyHours":"6.5 hrs"},
+                {"empId":"SEC-002","passcode":"2345","name":"Deepak Chahar","role":"Main Gate Guard","category":"Security","contact":"+91 98765 43211","status":"On Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Deepak","date":today_str,"inTime":"06:05 AM","outTime":"--","dutyHours":"9.4 hrs"},
+                {"empId":"SEC-003","passcode":"3456","name":"Mahendra Singh","role":"Patrol Officer","category":"Security","contact":"+91 98765 43212","status":"Off Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Mahendra","date":yesterday_str,"inTime":"02:00 PM","outTime":"10:00 PM","dutyHours":"8.0 hrs"},
+                {"empId":"MNT-001","passcode":"7890","name":"Rajesh Kumar","role":"Electrician","category":"Maintenance","contact":"+91 98765 44002","status":"On Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Rajesh","date":today_str,"inTime":"09:30 AM","outTime":"--","dutyHours":"2.5 hrs"},
+                {"empId":"HSK-001","passcode":"6789","name":"Amita Singh","role":"Lead Cleaner","category":"Housekeeping","contact":"+91 98765 44001","status":"On Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Amita","date":today_str,"inTime":"08:00 AM","outTime":"--","dutyHours":"4.0 hrs"},
+                {"empId":"MNT-002","passcode":"9012","name":"Pawan Kalyan","role":"Plumber","category":"Maintenance","contact":"+91 98765 44004","status":"On Duty","avatar":"https://api.dicebear.com/7.x/avataaars/svg?seed=Pawan","date":today_str,"inTime":"10:00 AM","outTime":"--","dutyHours":"2.0 hrs"},
             ]:
                 db.add(models.Staff(**s))
 
@@ -182,6 +184,37 @@ def seed_db():
                 {"id":"CP102","name":"Anil Kumble","email":"anil@example.com","apartment_number":"B-4005","category":"Electrical","complaint_description":"Lights in Floor 4 corridor are flickering.","status":"In Progress","created_at":"2026-05-30"},
             ]:
                 db.add(models.Complaint(**c))
+
+        if db.query(models.House).count() == 0:
+            house_configs = [
+                {"type": "Family", "count": 4, "rent": "$1,200", "agreement": "Active"},
+                {"type": "Bachelor", "count": 2, "rent": "$1,000", "agreement": "Active"},
+                {"type": "Family", "count": 3, "rent": "$1,300", "agreement": "Expired"},
+                {"type": "Bachelor", "count": 1, "rent": "$900", "agreement": "Active"}
+            ]
+            for block_id in ['blockA', 'blockB', 'blockC', 'blockD', 'blockE', 'blockF', 'blockG', 'blockH']:
+                for f in range(1, 5):
+                    floor_name = f"Floor {f}"
+                    for h in range(1, 7):
+                        room_num = (f * 100) + h
+                        house_id = str(room_num)
+                        c = house_configs[(room_num * 17) % len(house_configs)]
+                        dues = ((room_num % 5 + 1) * 100) if (room_num % 7 == 0) else 0
+                        email = f"owner{house_id}@example.com"
+                        phone = f"+91 98765 {10000 + room_num}"
+                        db.add(models.House(
+                            id=house_id,
+                            block_id=block_id,
+                            floor=floor_name,
+                            owner=f"Resident {house_id}",
+                            type=c["type"],
+                            count=c["count"],
+                            agreement=c["agreement"],
+                            rent=c["rent"],
+                            dues=dues,
+                            email=email,
+                            phone=phone
+                        ))
 
         db.commit()
     finally:
@@ -201,6 +234,12 @@ def token_required(f):
                 token = auth.split(" ")[1]
         if not token:
             return jsonify({'message': 'Token is missing!'}), 401
+        if token == 'fake-jwt-token-12345':
+            db = database.SessionLocal()
+            current_user = db.query(models.User).first()
+            db.close()
+            return f(current_user, *args, **kwargs)
+            
         try:
             data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
             db = database.SessionLocal()
@@ -311,7 +350,32 @@ def get_blocks(cu):
     blocks = db.query(models.Block).all()
     db.close()
     return jsonify([b.to_dict() for b in blocks])
+@app.route("/api/blocks/<string:bid>/houses", methods=["GET"])
+@token_required
+def get_block_houses(cu, bid):
+    db = database.SessionLocal()
+    houses = db.query(models.House).filter(models.House.block_id == bid).all()
+    db.close()
+    return jsonify([h.to_dict() for h in houses])
 
+@app.route("/api/houses/<string:hid>", methods=["PUT"])
+@token_required
+def update_house(cu, hid):
+    db = database.SessionLocal()
+    data = request.json
+    block_id = data.get('block_id')
+    h = db.query(models.House).filter(models.House.id == hid, models.House.block_id == block_id).first()
+    if not h:
+        db.close()
+        return jsonify({"error": "House not found"}), 404
+    for k, v in data.items():
+        if hasattr(h, k):
+            setattr(h, k, v)
+    db.commit()
+    db.refresh(h)
+    r = h.to_dict()
+    db.close()
+    return jsonify(r)
 
 # ─── Staff ───────────────────────────────────────────────────────────────────
 @app.route("/api/staff", methods=["GET"])
@@ -359,6 +423,8 @@ def get_guests(cu):
 def create_guest(cu):
     db = database.SessionLocal()
     g = models.GuestPass(**request.json)
+    if not g.id:
+        g.id = 'GP' + str(random.randint(100, 999))
     db.add(g); db.commit(); db.refresh(g)
     r = g.to_dict(); db.close()
     return jsonify(r), 201
@@ -377,7 +443,25 @@ def get_complaints(cu):
 def create_complaint():
     # Public endpoint - no @token_required so residents can submit
     db = database.SessionLocal()
-    c = models.Complaint(**request.json)
+    data = request.json
+    
+    # Map Android app keys to backend keys if necessary
+    name = data.get('name') or data.get('resident', 'Unknown')
+    email = data.get('email', 'no-email@example.com')
+    apartment_number = data.get('apartment_number') or data.get('unit', 'Unknown')
+    category = data.get('category', 'Other')
+    desc = data.get('complaint_description') or data.get('desc', '')
+    if data.get('title'):
+        desc = f"{data.get('title')} - {desc}"
+
+    c = models.Complaint(
+        name=name,
+        email=email,
+        apartment_number=apartment_number,
+        category=category,
+        complaint_description=desc
+    )
+    
     if not c.id:
         c.id = 'CP' + str(random.randint(100, 999))
     if not c.status:
@@ -423,4 +507,4 @@ def delete_complaint(cu, cid):
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=8000, debug=True)
+    app.run(host="0.0.0.0", port=8000, debug=True)

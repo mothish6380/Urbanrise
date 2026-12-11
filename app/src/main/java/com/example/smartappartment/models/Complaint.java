@@ -5,44 +5,83 @@ import com.google.gson.annotations.SerializedName;
 public class Complaint {
     @SerializedName("id")
     private String id;
-    @SerializedName("title")
-    private String title;
-    @SerializedName("unit")
-    private String unit;
-    @SerializedName("resident")
-    private String resident;
+    @SerializedName("name")
+    private String name;
+    @SerializedName("email")
+    private String email;
+    @SerializedName("apartment_number")
+    private String apartmentNumber;
     @SerializedName("category")
     private String category;
-    @SerializedName("severity")
-    private String severity;
-    @SerializedName("date")
-    private String date;
+    @SerializedName("complaint_description")
+    private String complaintDescription;
     @SerializedName("status")
     private String status;
-    @SerializedName("desc")
-    private String desc;
-    @SerializedName("assignedStaff")
-    private String assignedStaff;
+    @SerializedName("created_at")
+    private String createdAt;
 
     // Getters and Setters
-    public String getId() { return id; }
-    public void setId(String id) { this.id = id; }
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public String getUnit() { return unit; }
-    public void setUnit(String unit) { this.unit = unit; }
-    public String getResident() { return resident; }
-    public void setResident(String resident) { this.resident = resident; }
-    public String getCategory() { return category; }
-    public void setCategory(String category) { this.category = category; }
-    public String getSeverity() { return severity; }
-    public void setSeverity(String severity) { this.severity = severity; }
-    public String getDate() { return date; }
-    public void setDate(String date) { this.date = date; }
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
-    public String getDesc() { return desc; }
-    public void setDesc(String desc) { this.desc = desc; }
-    public String getAssignedStaff() { return assignedStaff; }
-    public void setAssignedStaff(String assignedStaff) { this.assignedStaff = assignedStaff; }
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getApartmentNumber() {
+        return apartmentNumber;
+    }
+
+    public void setApartmentNumber(String apartmentNumber) {
+        this.apartmentNumber = apartmentNumber;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getComplaintDescription() {
+        return complaintDescription;
+    }
+
+    public void setComplaintDescription(String complaintDescription) {
+        this.complaintDescription = complaintDescription;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+    }
 }

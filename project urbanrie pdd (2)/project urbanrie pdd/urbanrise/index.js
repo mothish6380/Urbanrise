@@ -105,17 +105,17 @@ async function apiFetch(endpoint, options = {}) {
 async function initBackendData() {
     try {
         const blocksRes = await apiFetch('/api/blocks');
-        if(blocksRes.ok) MOCK_DATA.blocks = await blocksRes.json();
-        
+        if (blocksRes.ok) MOCK_DATA.blocks = await blocksRes.json();
+
         const staffRes = await apiFetch('/api/staff');
-        if(staffRes.ok) MOCK_DATA.staff = await staffRes.json();
+        if (staffRes.ok) MOCK_DATA.staff = await staffRes.json();
 
         const guestRes = await apiFetch('/api/guests');
-        if(guestRes.ok) MOCK_DATA.guestPasses = await guestRes.json();
+        if (guestRes.ok) MOCK_DATA.guestPasses = await guestRes.json();
 
         const compRes = await apiFetch('/api/complaints');
-        if(compRes.ok) MOCK_DATA.complaints = await compRes.json();
-    } catch(e) {
+        if (compRes.ok) MOCK_DATA.complaints = await compRes.json();
+    } catch (e) {
         console.warn("Backend not running, using local mock data.");
     }
 }
@@ -141,19 +141,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const profilePageName = document.getElementById('profilePageName');
     if (profilePageName) profilePageName.innerText = fullname || storedUsername;
-    
+
     const profilePageUsername = document.getElementById('profilePageUsername');
     if (profilePageUsername) profilePageUsername.innerText = storedUsername;
-    
+
     const profilePageFullName = document.getElementById('profilePageFullName');
     if (profilePageFullName) profilePageFullName.innerText = fullname || '—';
 
     const profilePagePhone = document.getElementById('profilePagePhone');
     if (profilePagePhone) profilePagePhone.innerText = phone || '—';
-    
+
     const profilePageRole = document.getElementById('profilePageRole');
     if (profilePageRole) profilePageRole.innerText = currentRole === 'admin' ? 'Full Access' : 'Limited Access';
-    
+
     const profilePageAvatar = document.getElementById('profilePageAvatar');
     if (profilePageAvatar) profilePageAvatar.innerText = (fullname || storedUsername).charAt(0).toUpperCase();
 
@@ -439,7 +439,7 @@ function renderStaffLog(query = '') {
     // Filter by query
     if (query) {
         query = query.toLowerCase();
-        displayStaff = displayStaff.filter(s => 
+        displayStaff = displayStaff.filter(s =>
             s.name.toLowerCase().includes(query) ||
             s.role.toLowerCase().includes(query) ||
             s.status.toLowerCase().includes(query)
@@ -693,7 +693,7 @@ async function sendGuestOtp() {
             body: JSON.stringify({ email: email })
         });
         const data = await res.json();
-        
+
         if (res.ok) {
             currentGuestEmailForOtp = email;
             document.getElementById('guestOtpSection').style.display = 'flex';
@@ -702,7 +702,7 @@ async function sendGuestOtp() {
         } else {
             alert(data.message || 'Failed to send OTP.');
         }
-    } catch(e) {
+    } catch (e) {
         alert('Cannot connect to server.');
     } finally {
         btn.innerText = 'Send OTP';
@@ -727,17 +727,17 @@ async function verifyGuestOtp() {
             body: JSON.stringify({ email: currentGuestEmailForOtp, otp: otp })
         });
         const data = await res.json();
-        
+
         if (res.ok) {
             document.getElementById('guestOtpVerified').value = 'true';
             document.getElementById('guestOtpSection').innerHTML = '<span style="color: var(--success); font-weight: bold;"><i class="ph ph-check-circle"></i> OTP Verified Successfully</span>';
         } else {
             alert(data.message || 'Invalid OTP.');
         }
-    } catch(e) {
+    } catch (e) {
         alert('Cannot connect to server.');
     } finally {
-        if(btn) { btn.innerText = 'Verify OTP'; btn.disabled = false; }
+        if (btn) { btn.innerText = 'Verify OTP'; btn.disabled = false; }
     }
 }
 
@@ -799,13 +799,13 @@ async function saveGuestPass() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newPass)
         });
-        if(res.ok) {
+        if (res.ok) {
             const savedPass = await res.json();
             MOCK_DATA.guestPasses.unshift(savedPass);
         } else {
             MOCK_DATA.guestPasses.unshift(newPass);
         }
-    } catch(e) {
+    } catch (e) {
         console.error("Failed to save guest pass to backend", e);
         MOCK_DATA.guestPasses.unshift(newPass);
     }
@@ -843,16 +843,32 @@ function closePassPreview() {
 }
 
 // Block Details View
-function openBlock(blockId, blockName) {
+async function openBlock(blockId, blockName) {
     navigate('block');
     currentBlock = blockId;
     document.getElementById('crumbBlockName').innerText = blockName;
     document.getElementById('blockTitle').innerText = blockName;
 
     const container = document.getElementById('floorsContainer');
-    container.innerHTML = '';
+    container.innerHTML = '<p style="color:var(--text-muted)">Loading houses...</p>';
+
+    try {
+        const res = await apiFetch(`/api/blocks/${blockId}/houses`);
+        if (res.ok) {
+            const housesList = await res.json();
+            const floors = {};
+            housesList.forEach(h => {
+                if (!floors[h.floor]) floors[h.floor] = [];
+                floors[h.floor].push(h);
+            });
+            MOCK_DATA.houses[blockId] = floors;
+        }
+    } catch (e) {
+        console.error("Failed to fetch houses from backend", e);
+    }
 
     const floors = MOCK_DATA.houses[blockId];
+    container.innerHTML = '';
     if (!floors) {
         container.innerHTML = '<p style="color:var(--text-muted)">No data populated for this block yet.</p>';
     } else {
@@ -893,28 +909,124 @@ function openBlock(blockId, blockName) {
 }
 
 // Open House Modal
+let currentHouseContext = null;
+
 function openHouseModal(houseId, blockId, floorName) {
     const house = MOCK_DATA.houses[blockId][floorName].find(h => h.id === houseId);
     if (!house) return;
 
+    currentHouseContext = { houseId, blockId, floorName, house };
+
     document.getElementById('mdlHouseNo').innerText = house.id;
-    document.getElementById('mdlOwner').innerText = house.owner;
-    document.getElementById('mdlType').innerText = house.type;
+
+    // Reset to view mode
+    const ownerEl = document.getElementById('mdlOwner');
+    ownerEl.innerHTML = house.owner;
+
+    const typeEl = document.getElementById('mdlType');
+    typeEl.innerHTML = house.type;
+
     const emailEl = document.getElementById('mdlEmail');
     if (emailEl) {
-        emailEl.innerText = house.id === '1001' ? 'owner1001@example.com' : `owner${house.id}@example.com`;
+        emailEl.innerHTML = house.email || `owner${house.id}@example.com`;
     }
 
     const phoneEl = document.getElementById('mdlPhone');
     if (phoneEl) {
-        phoneEl.innerText = house.id === '1001' ? '+91 9000000000' : '+91 9876543210';
+        phoneEl.innerHTML = house.phone || '+91 9876543210';
     }
 
     document.getElementById('houseModal').classList.add('active');
 }
 
+function editHouseDetails() {
+    if (!currentHouseContext) return;
+    const house = currentHouseContext.house;
+
+    const ownerEl = document.getElementById('mdlOwner');
+    const currentOwner = ownerEl.innerText;
+    ownerEl.innerHTML = `<input type="text" id="editHouseOwner" value="${currentOwner}" style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid var(--primary); background: rgba(0,0,0,0.2); color: white;">`;
+
+    const typeEl = document.getElementById('mdlType');
+    const currentType = typeEl.innerText;
+    typeEl.innerHTML = `
+        <select id="editHouseType" style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid var(--primary); background: rgba(0,0,0,0.2); color: white;">
+            <option value="Family" ${currentType === 'Family' ? 'selected' : ''}>Family</option>
+            <option value="Bachelor" ${currentType === 'Bachelor' ? 'selected' : ''}>Bachelor</option>
+        </select>
+    `;
+
+    const emailEl = document.getElementById('mdlEmail');
+    if (emailEl) {
+        const currentEmail = emailEl.innerText;
+        emailEl.innerHTML = `<input type="email" id="editHouseEmail" value="${currentEmail}" style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid var(--primary); background: rgba(0,0,0,0.2); color: white;">`;
+    }
+
+    const phoneEl = document.getElementById('mdlPhone');
+    if (phoneEl) {
+        const currentPhone = phoneEl.innerText;
+        phoneEl.innerHTML = `<input type="tel" id="editHousePhone" value="${currentPhone}" style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid var(--primary); background: rgba(0,0,0,0.2); color: white;">`;
+    }
+}
+
+async function saveHouseDetails() {
+    if (!currentHouseContext) return;
+
+    const ownerInput = document.getElementById('editHouseOwner');
+    if (!ownerInput) {
+        alert("Click 'Edit Details' first to make changes.");
+        return;
+    }
+
+    const newOwner = ownerInput.value;
+    const newType = document.getElementById('editHouseType').value;
+    const newEmail = document.getElementById('editHouseEmail') ? document.getElementById('editHouseEmail').value : '';
+    const newPhone = document.getElementById('editHousePhone') ? document.getElementById('editHousePhone').value : '';
+
+    const house = currentHouseContext.house;
+    const updatedData = {
+        block_id: currentHouseContext.blockId,
+        owner: newOwner,
+        type: newType,
+        email: newEmail,
+        phone: newPhone
+    };
+
+    try {
+        const res = await apiFetch(`/api/houses/${house.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updatedData)
+        });
+        if (res.ok) {
+            const savedHouse = await res.json();
+            Object.assign(house, savedHouse);
+        } else {
+            house.owner = newOwner;
+            house.type = newType;
+            house.email = newEmail;
+            house.phone = newPhone;
+        }
+    } catch (e) {
+        console.error("Failed to save house details to backend", e);
+        house.owner = newOwner;
+        house.type = newType;
+        house.email = newEmail;
+        house.phone = newPhone;
+    }
+
+    // Re-render modal in view mode
+    openHouseModal(currentHouseContext.houseId, currentHouseContext.blockId, currentHouseContext.floorName);
+
+    // Re-render the block view to show updated owner name
+    openBlock(currentHouseContext.blockId, document.getElementById('crumbBlockName').innerText);
+
+    alert("House details updated successfully!");
+}
+
 function closeHouseModal() {
     document.getElementById('houseModal').classList.remove('active');
+    currentHouseContext = null;
 }
 
 // Staff Modal Logic
@@ -1024,13 +1136,13 @@ async function processStaffSave(name, role, cat, contact, avatar) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newStaff)
         });
-        if(res.ok) {
+        if (res.ok) {
             const savedStaff = await res.json();
             MOCK_DATA.staff.unshift(savedStaff);
         } else {
             MOCK_DATA.staff.unshift(newStaff);
         }
-    } catch(e) {
+    } catch (e) {
         console.error("Failed to save to backend", e);
         MOCK_DATA.staff.unshift(newStaff);
     }
@@ -1259,12 +1371,12 @@ function openAttendanceModal(staffId = null) {
     // Reset Verification State
     attCapturedPhotoData = null;
     document.getElementById('attVerifyCode').value = '';
-    
+
     const video = document.getElementById('attVideo');
     const photo = document.getElementById('attCapturedPhoto');
     const placeholder = document.getElementById('attCameraPlaceholder');
     const captureBtn = document.getElementById('attCaptureBtn');
-    
+
     if (video) video.style.display = 'none';
     if (photo) photo.style.display = 'none';
     if (placeholder) placeholder.style.display = 'block';
@@ -1366,7 +1478,7 @@ function verifyFaceSimilarity(imgData1, imgData2) {
         img1.crossOrigin = "anonymous";
         img2.crossOrigin = "anonymous";
         let loaded = 0;
-        
+
         const compare = () => {
             loaded++;
             if (loaded === 2) {
@@ -1377,23 +1489,23 @@ function verifyFaceSimilarity(imgData1, imgData2) {
                     canvas1.height = 16;
                     canvas2.width = 16;
                     canvas2.height = 16;
-                    
+
                     const ctx1 = canvas1.getContext('2d');
                     const ctx2 = canvas2.getContext('2d');
-                    
+
                     ctx1.drawImage(img1, 0, 0, 16, 16);
                     ctx2.drawImage(img2, 0, 0, 16, 16);
-                    
+
                     const data1 = ctx1.getImageData(0, 0, 16, 16).data;
                     const data2 = ctx2.getImageData(0, 0, 16, 16).data;
-                    
+
                     let diff = 0;
                     for (let i = 0; i < data1.length; i += 4) {
                         diff += Math.abs(data1[i] - data2[i]);
-                        diff += Math.abs(data1[i+1] - data2[i+1]);
-                        diff += Math.abs(data1[i+2] - data2[i+2]);
+                        diff += Math.abs(data1[i + 1] - data2[i + 1]);
+                        diff += Math.abs(data1[i + 2] - data2[i + 2]);
                     }
-                    
+
                     const maxDiff = 16 * 16 * 3 * 255;
                     const similarity = 1 - (diff / maxDiff);
                     resolve(similarity);
@@ -1403,12 +1515,12 @@ function verifyFaceSimilarity(imgData1, imgData2) {
                 }
             }
         };
-        
+
         img1.onerror = () => resolve(0);
         img2.onerror = () => resolve(0);
         img1.onload = compare;
         img2.onload = compare;
-        
+
         img1.src = imgData1;
         img2.src = imgData2;
     });
@@ -1428,7 +1540,7 @@ async function saveAttendance() {
         alert("Verification required: Please either capture a live photo or enter a verification code.");
         return;
     }
-    
+
     // Find original staff details
     const originalStaff = MOCK_DATA.staff.find(s => s.id == staffId);
 
@@ -1449,15 +1561,15 @@ async function saveAttendance() {
         const originalText = saveBtn.innerText;
         saveBtn.innerText = "Verifying Face...";
         saveBtn.disabled = true;
-        
+
         // Artificial processing delay
         await new Promise(r => setTimeout(r, 1200));
-        
+
         const similarity = await verifyFaceSimilarity(originalStaff.avatar, attCapturedPhotoData);
-        
+
         saveBtn.innerText = originalText;
         saveBtn.disabled = false;
-        
+
         if (similarity < 0.78) {
             alert(`Face Verification Failed! The captured photo does not match the registered profile photo for ${originalStaff.name} (Match Score: ${(similarity * 100).toFixed(1)}%).`);
             return;
@@ -1495,11 +1607,11 @@ async function saveAttendance() {
 function findOwnerByUnit(unitString) {
     if (!unitString) return '';
     const cleanUnit = unitString.toUpperCase().trim();
-    
+
     // Check if it starts with Block letter, like "A-1001", "A 1001", "A1001"
     let targetBlock = null;
     let targetHouseId = cleanUnit;
-    
+
     const match = cleanUnit.match(/^([A-H])[- ]?(\d+)$/);
     if (match) {
         targetBlock = 'block' + match[1];
@@ -1511,7 +1623,7 @@ function findOwnerByUnit(unitString) {
             targetHouseId = numberMatch[1];
         }
     }
-    
+
     // Search in MOCK_DATA.houses
     for (const blockId in MOCK_DATA.houses) {
         if (targetBlock && blockId !== targetBlock) continue;
@@ -1527,7 +1639,7 @@ function findOwnerByUnit(unitString) {
 }
 
 // Event listener for auto-populating owner
-document.getElementById('newGuestUnit').addEventListener('input', function(e) {
+document.getElementById('newGuestUnit').addEventListener('input', function (e) {
     const ownerName = findOwnerByUnit(e.target.value);
     document.getElementById('newGuestOwner').value = ownerName ? ownerName : 'No resident found';
 });
@@ -1646,7 +1758,7 @@ async function saveComplaint() {
         } else {
             alert('Failed to save complaint to backend');
         }
-    } catch(e) {
+    } catch (e) {
         console.error('Failed to save complaint to backend', e);
     }
 
@@ -1675,7 +1787,7 @@ function openComplaintDetailModal(id) {
     // Hide severity and assigned staff sections safely if they still exist in HTML
     const sevBadge = document.getElementById('detailComplaintSeverityBadge');
     if (sevBadge) sevBadge.parentElement.style.display = 'none';
-    
+
     const staffSelect = document.getElementById('detailComplaintAssignStaff');
     if (staffSelect) staffSelect.parentElement.style.display = 'none';
 
@@ -1700,7 +1812,7 @@ async function saveComplaintDetails() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: c.status })
             });
-        } catch(e) {
+        } catch (e) {
             console.error('Failed to update complaint in backend', e);
         }
 
@@ -1711,7 +1823,7 @@ async function saveComplaintDetails() {
 }
 
 async function deleteComplaint(id) {
-    if(!confirm("Are you sure you want to permanently delete this complaint?")) return;
+    if (!confirm("Are you sure you want to permanently delete this complaint?")) return;
 
     try {
         await apiFetch(`/api/complaints/${id}`, {
@@ -1719,7 +1831,7 @@ async function deleteComplaint(id) {
         });
         MOCK_DATA.complaints = MOCK_DATA.complaints.filter(c => c.id !== id);
         renderComplaints();
-    } catch(e) {
+    } catch (e) {
         console.error("Failed to delete complaint", e);
         alert("Failed to delete complaint.");
     }

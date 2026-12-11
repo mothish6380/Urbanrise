@@ -21,7 +21,8 @@ public class ComplaintPublicActivity extends AppCompatActivity {
 
     private ActivityComplaintPublicBinding binding;
     private ApiService apiService;
-    private String[] categories = {"Plumbing", "Electrical", "Carpentry", "Cleaning", "Pest Control", "Security", "Other"};
+    private String[] categories = { "Plumbing", "Electrical", "Carpentry", "Cleaning", "Pest Control", "Security",
+            "Other" };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,11 +33,11 @@ public class ComplaintPublicActivity extends AppCompatActivity {
         apiService = ApiClient.getClient(this).create(ApiService.class);
 
         binding.btnBack.setOnClickListener(v -> finish());
-        
+
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, categories);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.spCategory.setAdapter(adapter);
-        
+
         binding.btnSubmit.setOnClickListener(v -> submitComplaint());
     }
 
@@ -56,20 +57,18 @@ public class ComplaintPublicActivity extends AppCompatActivity {
         binding.btnSubmit.setText("Submitting...");
 
         Complaint complaint = new Complaint();
-        complaint.setResident(name);
-        complaint.setUnit(unit);
-        complaint.setTitle(title);
-        complaint.setDesc(desc);
+        complaint.setName(name);
+        complaint.setApartmentNumber(unit);
+        complaint.setComplaintDescription(title + " - " + desc);
         complaint.setCategory(category);
-        complaint.setSeverity("Medium"); // Default
         complaint.setStatus("Pending");
-        // Date is handled by backend
 
         apiService.createComplaint(complaint).enqueue(new Callback<Complaint>() {
             @Override
             public void onResponse(@NonNull Call<Complaint> call, @NonNull Response<Complaint> response) {
                 if (response.isSuccessful() && response.body() != null) {
-                    Toast.makeText(ComplaintPublicActivity.this, "Complaint submitted successfully", Toast.LENGTH_LONG).show();
+                    Toast.makeText(ComplaintPublicActivity.this, "Complaint submitted successfully", Toast.LENGTH_LONG)
+                            .show();
                     finish();
                 } else {
                     binding.btnSubmit.setEnabled(true);

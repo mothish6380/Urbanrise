@@ -2,6 +2,7 @@ package com.example.smartappartment.adapters;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -34,6 +35,14 @@ public class BlockAdapter extends RecyclerView.Adapter<BlockAdapter.BlockViewHol
         holder.binding.tvName.setText(block.getName() != null ? block.getName() : block.getId());
         holder.binding.tvUnits.setText(block.getUnits() + " Total Units");
         holder.binding.tvStatus.setText(block.getStatus() != null ? block.getStatus() : "Good");
+
+        holder.itemView.setOnClickListener(v -> {
+            android.content.Intent intent = new android.content.Intent(v.getContext(),
+                    com.example.smartappartment.BlockDetailsActivity.class);
+            intent.putExtra("block_id", block.getId());
+            intent.putExtra("block_name", block.getName());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override

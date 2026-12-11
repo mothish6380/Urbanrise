@@ -1,31 +1,23 @@
 package com.example.smartappartment;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.smartappartment.api.ApiClient;
-import com.example.smartappartment.api.ApiService;
 import com.example.smartappartment.databinding.ActivityLoginBinding;
-import com.example.smartappartment.models.GenericResponse;
-import com.example.smartappartment.models.LoginResponse;
-import com.example.smartappartment.models.OtpRequest;
 import com.example.smartappartment.utils.SessionManager;
-
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 
 public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
-    private ApiService apiService;
     private SessionManager sessionManager;
-    private boolean isOtpSent = false;
+    private boolean isSignupMode = false;
+    private SharedPreferences mockDb;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,99 +25,122 @@ public class LoginActivity extends AppCompatActivity {
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        apiService = ApiClient.getClient(this).create(ApiService.class);
         sessionManager = new SessionManager(this);
+        mockDb = getSharedPreferences("MockUsersDB", Context.MODE_PRIVATE);
 
-        binding.btnLogin.setOnClickListener(v -> handleLogin());
-        
+        // Initialize default admin if not exists
+        if (!mockDb.contains("admin@urbanrise.com")) {
+            mockDb.edit()
+                    .putString("admin@urbanrise.com", "admin123")
+                    .putString("admin@urbanrise.com_name", "Admin")
+                    .apply();
+        }
+
+        binding.btnLogin.setOnClickListener(v -> {
+            if (isSignupMode) {
+                handleSignup();
+            } else {
+                handleLogin();
+            }
+        });
+
+        binding.tvToggleMode.setOnClickListener(v -> toggleMode());
+
         binding.tvSubmitComplaint.setOnClickListener(v -> {
             startActivity(new Intent(LoginActivity.this, ComplaintPublicActivity.class));
         });
     }
 
-    private void handleLogin() {
-        String email = binding.etEmail.getText().toString().trim();
-        
-        if (email.isEmpty()) {
-            binding.etEmail.setError("Email is required");
+    private void toggleMode() {
+        isSignupMode = !isSignupMode;
+        if (isSignupMode) {
+            binding.tvTitle.setText("Create Account");
+            binding.tvSubtitle.setText("Join UrbanRise community");
+            binding.etName.setVisibility(View.VISIBLE);
+            binding.etConfirmPassword.setVisibility(View.VISIBLE);
+            binding.btnLogin.setText("Complete Registration");
+            binding.tvToggleMode.setText("Sign In");
+            binding.tvForgotPassword.setVisibility(View.GONE);
+        } else {
+            binding.tvTitle.setText("Welcome Back");
+            binding.tvSubtitle.setText("Sign in to your account");
+            binding.etName.setVisibility(View.GONE);
+            binding.etConfirmPassword.setVisibility(View.GONE);
+            binding.btnLogin.setText("Login");
+            binding.tvToggleMode.setText("Sign Up");
+            binding.tvForgotPassword.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void handleSignup() {
+        String email = binding.etEmail.getText().toString().trim().toLowerCase();
+        String name = binding.etName.getText().toString().trim();
+        String pass = binding.etPassword.getText().toString().trim();
+        String confirmPass = binding.etConfirmPassword.getText().toString().trim();
+
+        if (email.isEmpty() || name.isEmpty() || pass.isEmpty() || confirmPass.isEmpty()) {
+            Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (!isOtpSent) {
-            // First step: Request OTP
-            sendOtp(email);
-        } else {
-            // Second step: Verify OTP
-            String otp = binding.etOtp.getText().toString().trim();
-            if (otp.isEmpty()) {
-                binding.etOtp.setError("OTP is required");
-                return;
-            }
-            verifyOtp(email, otp);
+        if (!email.contains("@")) {
+            binding.etEmail.setError("Please enter a valid email address");
+            return;
         }
+
+        if (!pass.equals(confirmPass)) {
+            binding.etConfirmPassword.setError("Passwords do not match");
+            return;
+        }
+
+        if (mockDb.contains(email)) {
+            Toast.makeText(this, "Email already registered. Please sign in instead.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Save new user
+        mockDb.edit()
+                .putString(email, pass)
+                .putString(email + "_name", name)
+                .apply();
+
+        Toast.makeText(this, "Account created successfully! You can now log in.", Toast.LENGTH_LONG).show();
+
+        // Switch to login view
+        toggleMode();
+        binding.etEmail.setText(email);
+        binding.etPassword.setText("");
     }
 
-    private void sendOtp(String email) {
-        binding.btnLogin.setEnabled(false);
-        binding.btnLogin.setText("Sending OTP...");
+    private void handleLogin() {
+        String email = binding.etEmail.getText().toString().trim().toLowerCase();
+        String pass = binding.etPassword.getText().toString().trim();
 
-        apiService.sendOtp(new OtpRequest(email)).enqueue(new Callback<GenericResponse>() {
-            @Override
-            public void onResponse(@NonNull Call<GenericResponse> call, @NonNull Response<GenericResponse> response) {
-                binding.btnLogin.setEnabled(true);
-                if (response.isSuccessful() && response.body() != null) {
-                    Toast.makeText(LoginActivity.this, response.body().getMessage(), Toast.LENGTH_SHORT).show();
-                    isOtpSent = true;
-                    binding.etPassword.setVisibility(View.GONE);
-                    binding.etOtp.setVisibility(View.VISIBLE);
-                    binding.btnLogin.setText("Verify & Login");
-                } else {
-                    Toast.makeText(LoginActivity.this, "Failed to send OTP", Toast.LENGTH_SHORT).show();
-                    binding.btnLogin.setText("Login");
-                }
-            }
+        if (email.isEmpty() || pass.isEmpty()) {
+            Toast.makeText(this, "Please enter both email and password", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-            @Override
-            public void onFailure(@NonNull Call<GenericResponse> call, @NonNull Throwable t) {
-                binding.btnLogin.setEnabled(true);
-                binding.btnLogin.setText("Login");
-                Toast.makeText(LoginActivity.this, "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
+        if (!mockDb.contains(email)) {
+            Toast.makeText(this, "Email not found. Please create an account to continue.", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-    private void verifyOtp(String email, String otp) {
-        binding.btnLogin.setEnabled(false);
-        binding.btnLogin.setText("Verifying...");
+        String savedPass = mockDb.getString(email, "");
+        if (!savedPass.equals(pass)) {
+            Toast.makeText(this, "Incorrect password. Please try again.", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        apiService.verifyOtp(new OtpRequest(email, otp)).enqueue(new Callback<LoginResponse>() {
-            @Override
-            public void onResponse(@NonNull Call<LoginResponse> call, @NonNull Response<LoginResponse> response) {
-                binding.btnLogin.setEnabled(true);
-                if (response.isSuccessful() && response.body() != null) {
-                    // Save token
-                    sessionManager.saveAuthToken(response.body().getToken());
-                    // Extract basic info from email for now as we don't have user object
-                    String username = email.split("@")[0];
-                    sessionManager.saveUserDetails("admin", username, username, "");
-                    
-                    Toast.makeText(LoginActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
-                    
-                    Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                    startActivity(intent);
-                    finish();
-                } else {
-                    Toast.makeText(LoginActivity.this, "Invalid OTP", Toast.LENGTH_SHORT).show();
-                    binding.btnLogin.setText("Verify & Login");
-                }
-            }
+        // Success
+        String name = mockDb.getString(email + "_name", email.split("@")[0]);
+        sessionManager.saveAuthToken("fake-jwt-token-12345");
+        sessionManager.saveUserDetails("admin", email, name, "");
 
-            @Override
-            public void onFailure(@NonNull Call<LoginResponse> call, @NonNull Throwable t) {
-                binding.btnLogin.setEnabled(true);
-                binding.btnLogin.setText("Verify & Login");
-                Toast.makeText(LoginActivity.this, "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
-            }
-        });
+        Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+        startActivity(intent);
+        finish();
     }
 }

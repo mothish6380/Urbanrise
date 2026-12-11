@@ -63,6 +63,20 @@
 
         <!-- Input Fields -->
         <EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Full Name"
+            android:textColorHint="@color/text_muted"
+            android:textColor="@color/text_main"
+            android:background="@drawable/rounded_input"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:inputType="textPersonName"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
             android:id="@+id/etEmail"
             android:layout_width="match_parent"
             android:layout_height="50dp"
@@ -86,6 +100,20 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:inputType="textPassword"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/etConfirmPassword"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Confirm Password"
+            android:textColorHint="@color/text_muted"
+            android:textColor="@color/text_main"
+            android:background="@drawable/rounded_input"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:inputType="textPassword"
+            android:visibility="gone"
             android:layout_marginBottom="8dp"/>
 
         <EditText

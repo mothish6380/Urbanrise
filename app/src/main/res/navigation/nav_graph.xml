@@ -12,6 +12,12 @@
         tools:layout="@layout/fragment_buildings" />
         
     <fragment
+        android:id="@+id/attendanceFragment"
+        android:name="com.example.smartappartment.fragments.AttendanceFragment"
+        android:label="Attendance"
+        tools:layout="@layout/fragment_attendance" />
+        
+    <fragment
         android:id="@+id/staffFragment"
         android:name="com.example.smartappartment.fragments.StaffFragment"
         android:label="Staff"

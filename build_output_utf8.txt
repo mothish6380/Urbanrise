@@ -1,0 +1,187 @@
+﻿> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebug UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+
+> Task :app:compileDebugJavaWithJavac FAILED
+.\gradlew : C:\Users\mothi\D
+esktop\simats pdd\app\src\ma
+in\java\com\example\smartapp
+artment\ComplaintPublicActiv
+ity.java:59: error: cannot 
+find symbol
+At line:1 char:1
++ .\gradlew assembleDebug > 
+build_output.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          
+    : NotSpecified: (C:\Us  
+  ers\mothi\...not find s   
+ ymbol:String) [], Remot    
+eException
+    + FullyQualifiedErrorId 
+    : NativeCommandError
+ 
+        
+complaint.setResident(name);
+                 ^
+  symbol:   method 
+setResident(String)
+  location: variable 
+complaint of type Complaint
+C:\Users\mothi\Desktop\simat
+s pdd\app\src\main\java\com\
+example\smartappartment\Comp
+laintPublicActivity.java:60:
+ error: cannot find symbol
+        
+complaint.setUnit(unit);
+                 ^
+  symbol:   method 
+setUnit(String)
+  location: variable 
+complaint of type Complaint
+C:\Users\mothi\Desktop\simat
+s pdd\app\src\main\java\com\
+example\smartappartment\Comp
+laintPublicActivity.java:61:
+ error: cannot find symbol
+        
+complaint.setTitle(title);
+                 ^
+  symbol:   method 
+setTitle(String)
+  location: variable 
+complaint of type Complaint
+C:\Users\mothi\Desktop\simat
+s pdd\app\src\main\java\com\
+example\smartappartment\Comp
+laintPublicActivity.java:62:
+ error: cannot find symbol
+        
+complaint.setDesc(desc);
+                 ^
+  symbol:   method 
+setDesc(String)
+  location: variable 
+complaint of type Complaint
+C:\Users\mothi\Desktop\simat
+s pdd\app\src\main\java\com\
+example\smartappartment\Comp
+laintPublicActivity.java:64:
+ error: cannot find symbol
+        complaint.setSeverit
+y("Medium"); // Default
+                 ^
+  symbol:   method 
+setSeverity(String)
+  location: variable 
+complaint of type Complaint
+5 errors
+
+[Incubating] Problems report is available at: file:///C:/Users/mothi/Desktop/simats%20pdd/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with 
+an exception.
+
+* What went wrong:
+Execution failed for task ':
+app:compileDebugJavaWithJava
+c'.
+> Compilation failed; see 
+the compiler output below.
+  C:\Users\mothi\Desktop\sim
+ats pdd\app\src\main\java\co
+m\example\smartappartment\Co
+mplaintPublicActivity.java:5
+9: error: cannot find symbol
+          
+complaint.setResident(name);
+                   ^
+    symbol:   method 
+setResident(String)
+    location: variable 
+complaint of type Complaint
+  C:\Users\mothi\Desktop\sim
+ats pdd\app\src\main\java\co
+m\example\smartappartment\Co
+mplaintPublicActivity.java:6
+0: error: cannot find symbol
+          
+complaint.setUnit(unit);
+                   ^
+    symbol:   method 
+setUnit(String)
+    location: variable 
+complaint of type Complaint
+  C:\Users\mothi\Desktop\sim
+ats pdd\app\src\main\java\co
+m\example\smartappartment\Co
+mplaintPublicActivity.java:6
+1: error: cannot find symbol
+          
+complaint.setTitle(title);
+                   ^
+    symbol:   method 
+setTitle(String)
+    location: variable 
+complaint of type Complaint
+  C:\Users\mothi\Desktop\sim
+ats pdd\app\src\main\java\co
+m\example\smartappartment\Co
+mplaintPublicActivity.java:6
+2: error: cannot find symbol
+          
+complaint.setDesc(desc);
+                   ^
+    symbol:   method 
+setDesc(String)
+    location: variable 
+complaint of type Complaint
+  C:\Users\mothi\Desktop\sim
+ats pdd\app\src\main\java\co
+m\example\smartappartment\Co
+mplaintPublicActivity.java:6
+4: error: cannot find symbol
+          complaint.setSever
+ity("Medium"); // Default
+                   ^
+    symbol:   method 
+setSeverity(String)
+    location: variable 
+complaint of type Complaint
+  5 errors
+
+* Try:
+> Check your code and 
+dependencies to fix the 
+compilation error(s)
+> Run with --scan to get 
+full insights from a Build 
+Scan (powered by 
+Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 4s
+17 actionable tasks: 1 executed, 16 up-to-date
