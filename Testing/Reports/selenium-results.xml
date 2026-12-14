@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="54" time="128.741" timestamp="2026-12-14T23:23:12.579032+05:30" hostname="mothish"><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_navigation[Buildings-view-buildings]" time="8.247" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_navigation[Staff Management-view-staff]" time="4.682" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_navigation[Attendance-view-attendance]" time="4.615" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_navigation[Guest Pass-view-guests]" time="4.914" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_navigation[Complaints-view-complaints]" time="4.110" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_navigation[Profile-view-profile]" time="4.174" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[view-buildings]" time="3.629" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[view-staff]" time="3.523" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[view-attendance]" time="3.505" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[view-guests]" time="3.728" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[view-complaints]" time="3.835" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[view-profile]" time="3.836" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[mainSearch]" time="4.068" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[blocksContainer]" time="3.527" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[staffDirectoryGrid]" time="3.703" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[guestPassBody]" time="3.632" /><testcase classname="Testing.Selenium.test_dashboard" name="test_dashboard_feature_elements_exist[complaintsTableBody]" time="3.597" /><testcase classname="Testing.Selenium.test_dashboard" name="test_building_search_filters_dashboard_results" time="4.218" /><testcase classname="Testing.Selenium.test_dashboard" name="test_staff_search_control_is_available" time="4.655" /><testcase classname="Testing.Selenium.test_forms" name="test_public_complaint_form_rejects_missing_or_invalid_fields[name-]" time="0.471" /><testcase classname="Testing.Selenium.test_forms" name="test_public_complaint_form_rejects_missing_or_invalid_fields[email-]" time="0.403" /><testcase classname="Testing.Selenium.test_forms" name="test_public_complaint_form_rejects_missing_or_invalid_fields[email-not-an-email]" time="0.664" /><testcase classname="Testing.Selenium.test_forms" name="test_public_complaint_form_rejects_missing_or_invalid_fields[apt-]" time="0.391" /><testcase classname="Testing.Selenium.test_forms" name="test_public_complaint_form_rejects_missing_or_invalid_fields[desc-]" time="0.335" /><testcase classname="Testing.Selenium.test_forms" name="test_public_complaint_form_has_category_options" time="0.341" /><testcase classname="Testing.Selenium.test_forms" name="test_staff_add_modal_opens_and_closes" time="3.626" /><testcase classname="Testing.Selenium.test_forms" name="test_file_upload_is_not_present_camera_capture_is_available" time="3.596" /><testcase classname="Testing.Selenium.test_forms" name="test_profile_rejects_blank_full_name" time="4.760" /><testcase classname="Testing.Selenium.test_login" name="test_login_rejects_invalid_credentials[--Please enter both]" time="1.499" /><testcase classname="Testing.Selenium.test_login" name="test_login_rejects_invalid_credentials[admin@urbanrise.com--Please enter both]" time="1.349" /><testcase classname="Testing.Selenium.test_login" name="test_login_rejects_invalid_credentials[-admin123-Please enter both]" time="1.461" /><testcase classname="Testing.Selenium.test_login" name="test_login_rejects_invalid_credentials[unknown@example.com-admin123-Email not found]" time="2.413" /><testcase classname="Testing.Selenium.test_login" name="test_login_rejects_invalid_credentials[admin@urbanrise.com-wrong-Incorrect password]" time="1.531" /><testcase classname="Testing.Selenium.test_login" name="test_demo_admin_login_redirects_to_dashboard" time="2.926" /><testcase classname="Testing.Selenium.test_login" name="test_login_accepts_enter_key" time="1.560" /><testcase classname="Testing.Selenium.test_login" name="test_forgot_password_view_can_return_to_login" time="0.286"><failure message="selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {&quot;method&quot;:&quot;link text&quot;,&quot;selector&quot;:&quot;Forgot Password?&quot;}&#10;  (Session info: chrome=158.0.8127.108); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception&#10;Stacktrace:&#10;Symbols not available. Dumping unresolved backtrace:&#10;&#09;(No symbol) [0x7ff6b0862c85]&#10;&#09;(No symbol) [0x7ff6b0764b20]&#10;&#09;(No symbol) [0x7ff6b05d4313]&#10;[+16 more lines; full report in element text]">browser = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="2cb761bf8bb3a0fcfc39e3d4ffd17972")&gt;
+
+    def test_forgot_password_view_can_return_to_login(browser):
+        open_page(browser, "login.html")
+&gt;       browser.find_element(By.LINK_TEXT, "Forgot Password?").click()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Testing\Selenium\test_login.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webdriver.py:741: in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webdriver.py:347: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x00000232E0975550&gt;
+response = {'status': 404, 'value': '{"value":{"error":"no such element","message":"no such element: Unable to locate element: {\...b076ed64]\\n\\t(No symbol) [0x7ff6b075796c]\\n\\t(No symbol) [0x7ffae477dda7]\\n\\t(No symbol) [0x7ffae50d9c6c]\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -&gt; None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"link text","selector":"Forgot Password?"}
+E         (Session info: chrome=158.0.8127.108); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+E       Stacktrace:
+E       Symbols not available. Dumping unresolved backtrace:
+E       	(No symbol) [0x7ff6b0862c85]
+E       	(No symbol) [0x7ff6b0764b20]
+E       	(No symbol) [0x7ff6b05d4313]
+E       	(No symbol) [0x7ff6b0ddfb11]
+E       	(No symbol) [0x7ff6b0ddfd6c]
+E       	(No symbol) [0x7ff6b0e0e117]
+E       	(No symbol) [0x7ff6b0608551]
+E       	(No symbol) [0x7ff6b05ed3f1]
+E       	(No symbol) [0x7ff6b05ee723]
+E       	(No symbol) [0x7ff6b0cc6cdf]
+E       	(No symbol) [0x7ff6b0ce83b8]
+E       	(No symbol) [0x7ff6b0cdca88]
+E       	(No symbol) [0x7ff6b098aede]
+E       	(No symbol) [0x7ff6b0774003]
+E       	(No symbol) [0x7ff6b076ebd4]
+E       	(No symbol) [0x7ff6b076ed64]
+E       	(No symbol) [0x7ff6b075796c]
+E       	(No symbol) [0x7ffae477dda7]
+E       	(No symbol) [0x7ffae50d9c6c]
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\errorhandler.py:229: NoSuchElementException</failure></testcase><testcase classname="Testing.Selenium.test_login" name="test_login_page_has_required_controls" time="0.567"><failure message="assert False&#10; +  where False = is_displayed()&#10; +    where is_displayed = &lt;selenium.webdriver.remote.webelement.WebElement (session=&quot;2cb761bf8bb3a0fcfc39e3d4ffd17972&quot;, element=&quot;f.40A8852743B63B1EFE580F48845259A6.d.E02BB3605EDABDECBF95ADD41B19EC48.e.11983&quot;)&gt;.is_displayed&#10;[+3 more lines; full report in element text]">browser = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="2cb761bf8bb3a0fcfc39e3d4ffd17972")&gt;
+
+    def test_login_page_has_required_controls(browser):
+        open_page(browser, "login.html")
+        for element_id in ("loginEmail", "loginPassword", "loginBtn", "toggleLink"):
+&gt;           assert browser.find_element(By.ID, element_id).is_displayed()
+E           assert False
+E            +  where False = is_displayed()
+E            +    where is_displayed = &lt;selenium.webdriver.remote.webelement.WebElement (session="2cb761bf8bb3a0fcfc39e3d4ffd17972", element="f.40A8852743B63B1EFE580F48845259A6.d.E02BB3605EDABDECBF95ADD41B19EC48.e.11983")&gt;.is_displayed
+E            +      where &lt;selenium.webdriver.remote.webelement.WebElement (session="2cb761bf8bb3a0fcfc39e3d4ffd17972", element="f.40A8852743B63B1EFE580F48845259A6.d.E02BB3605EDABDECBF95ADD41B19EC48.e.11983")&gt; = find_element('id', 'loginEmail')
+E            +        where find_element = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="2cb761bf8bb3a0fcfc39e3d4ffd17972")&gt;.find_element
+E            +        and   'id' = By.ID
+
+Testing\Selenium\test_login.py:69: AssertionError</failure></testcase><testcase classname="Testing.Selenium.test_login" name="test_logout_clears_session_and_returns_to_login" time="3.995" /><testcase classname="Testing.Selenium.test_navigation" name="test_login_page_has_no_horizontal_overflow[320-568]" time="0.630" /><testcase classname="Testing.Selenium.test_navigation" name="test_login_page_has_no_horizontal_overflow[375-667]" time="0.608" /><testcase classname="Testing.Selenium.test_navigation" name="test_login_page_has_no_horizontal_overflow[768-1024]" time="0.345" /><testcase classname="Testing.Selenium.test_navigation" name="test_login_page_has_no_horizontal_overflow[1280-720]" time="0.360" /><testcase classname="Testing.Selenium.test_navigation" name="test_login_page_has_no_horizontal_overflow[1440-900]" time="0.261" /><testcase classname="Testing.Selenium.test_navigation" name="test_unauthenticated_dashboard_redirects_to_login" time="0.343" /><testcase classname="Testing.Selenium.test_navigation" name="test_public_complaint_link_from_login_page" time="0.239"><failure message="selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {&quot;method&quot;:&quot;link text&quot;,&quot;selector&quot;:&quot;Submit a Complaint&quot;}&#10;  (Session info: chrome=158.0.8127.108); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception&#10;Stacktrace:&#10;Symbols not available. Dumping unresolved backtrace:&#10;&#09;(No symbol) [0x7ff6b0862c85]&#10;&#09;(No symbol) [0x7ff6b0764b20]&#10;&#09;(No symbol) [0x7ff6b05d4313]&#10;[+16 more lines; full report in element text]">browser = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="2cb761bf8bb3a0fcfc39e3d4ffd17972")&gt;
+
+    def test_public_complaint_link_from_login_page(browser):
+        open_page(browser, "login.html")
+&gt;       browser.find_element(By.LINK_TEXT, "Submit a Complaint").click()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Testing\Selenium\test_navigation.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webdriver.py:741: in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webdriver.py:347: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x00000232E0975550&gt;
+response = {'status': 404, 'value': '{"value":{"error":"no such element","message":"no such element: Unable to locate element: {\...b076ed64]\\n\\t(No symbol) [0x7ff6b075796c]\\n\\t(No symbol) [0x7ffae477dda7]\\n\\t(No symbol) [0x7ffae50d9c6c]\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -&gt; None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"link text","selector":"Submit a Complaint"}
+E         (Session info: chrome=158.0.8127.108); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+E       Stacktrace:
+E       Symbols not available. Dumping unresolved backtrace:
+E       	(No symbol) [0x7ff6b0862c85]
+E       	(No symbol) [0x7ff6b0764b20]
+E       	(No symbol) [0x7ff6b05d4313]
+E       	(No symbol) [0x7ff6b0ddfb11]
+E       	(No symbol) [0x7ff6b0ddfd6c]
+E       	(No symbol) [0x7ff6b0e0e117]
+E       	(No symbol) [0x7ff6b0608551]
+E       	(No symbol) [0x7ff6b05ed3f1]
+E       	(No symbol) [0x7ff6b05ee723]
+E       	(No symbol) [0x7ff6b0cc6cdf]
+E       	(No symbol) [0x7ff6b0ce83b8]
+E       	(No symbol) [0x7ff6b0cdca88]
+E       	(No symbol) [0x7ff6b098aede]
+E       	(No symbol) [0x7ff6b0774003]
+E       	(No symbol) [0x7ff6b076ebd4]
+E       	(No symbol) [0x7ff6b076ed64]
+E       	(No symbol) [0x7ff6b075796c]
+E       	(No symbol) [0x7ffae477dda7]
+E       	(No symbol) [0x7ffae50d9c6c]
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\errorhandler.py:229: NoSuchElementException</failure></testcase><testcase classname="Testing.Selenium.test_navigation" name="test_unknown_static_page_returns_not_found" time="0.054" /><testcase classname="Testing.Selenium.test_navigation" name="test_app_pages_are_same_origin" time="0.225" /><testcase classname="Testing.Selenium.test_registration" name="test_registration_validation[-Resident-ValidPass1-ValidPass1-Please fill in all fields]" time="1.444" /><testcase classname="Testing.Selenium.test_registration" name="test_registration_validation[bad-email-Resident-ValidPass1-ValidPass1-valid email]" time="1.345" /><testcase classname="Testing.Selenium.test_registration" name="test_registration_validation[resident@example..com-Resident-ValidPass1-ValidPass1-valid email]" time="1.220" /><testcase classname="Testing.Selenium.test_registration" name="test_registration_validation[new@example.com--ValidPass1-ValidPass1-Please fill in all fields]" time="1.343" /><testcase classname="Testing.Selenium.test_registration" name="test_registration_validation[new@example.com-Resident-ValidPass1-Different1-Passwords do not match]" time="1.318" /><testcase classname="Testing.Selenium.test_registration" name="test_registration_rejects_existing_demo_admin" time="1.255" /><testcase classname="Testing.Selenium.test_registration" name="test_registration_stores_new_demo_user" time="4.596" /></testsuite></testsuites>

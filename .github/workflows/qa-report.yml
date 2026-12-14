@@ -1,0 +1,155 @@
+name: Urbanrise QA Report
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r selenium_tests/requirements.txt
+          python -m pip install -r appium_tests/requirements.txt
+          python -m pip install -r load_tests/requirements.txt
+          python -m pip install -r reports/requirements.txt
+
+      - name: Install backend dependencies
+        run: python -m pip install -r "project urbanrie pdd (2)/project urbanrie pdd/backend/requirements.txt"
+
+      - name: Start backend
+        working-directory: project urbanrie pdd (2)/project urbanrie pdd/backend
+        run: |
+          python main.py > backend.log 2>&1 &
+          echo $! > backend.pid
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/ >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat backend.log
+          exit 1
+
+      - name: Run Selenium tests
+        id: selenium
+        continue-on-error: true
+        env:
+          URBANRISE_BASE_URL: http://127.0.0.1:8000
+        run: |
+          python -m pytest selenium_tests \
+            --junitxml=reports/selenium-results.xml \
+            -q
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Appium
+        run: |
+          npm install --global appium@2
+          appium driver install uiautomator2
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Start Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: echo "Android emulator ready"
+
+      - name: Start Appium
+        run: |
+          appium server --address 127.0.0.1 --port 4723 --base-path /wd/hub > appium.log 2>&1 &
+          echo $! > appium.pid
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4723/wd/hub/status >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat appium.log
+          exit 1
+
+      - name: Run Appium tests
+        id: appium
+        continue-on-error: true
+        env:
+          URBANRISE_BASE_URL: http://10.0.2.2:8000
+        run: |
+          python -m pytest appium_tests \
+            --junitxml=reports/appium-results.xml \
+            -q
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Run load tests
+        id: load
+        continue-on-error: true
+        run: |
+          locust --headless \
+            --users 10 \
+            --spawn-rate 2 \
+            --run-time 30s \
+            --host http://127.0.0.1:8000 \
+            --csv reports/load \
+            --only-summary
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Generate combined Excel QA report
+        if: always()
+        run: python reports/generate_qa_report.py
+
+      - name: Upload QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Urbanrise-QA-Report
+          path: |
+            reports/Urbanrise_QA_Report.xlsx
+            reports/selenium-results.xml
+            reports/appium-results.xml
+            reports/load_stats.csv
+            reports/load_failures.csv
+            reports/load_exceptions.csv
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Fail when a test suite fails
+        if: always()
+        env:
+          SELENIUM_EXIT_CODE: ${{ steps.selenium.outputs.exit_code }}
+          APPIUM_EXIT_CODE: ${{ steps.appium.outputs.exit_code }}
+          LOAD_EXIT_CODE: ${{ steps.load.outputs.exit_code }}
+        run: |
+          if [ "${SELENIUM_EXIT_CODE:-1}" != "0" ] ||
+             [ "${APPIUM_EXIT_CODE:-1}" != "0" ] ||
+             [ "${LOAD_EXIT_CODE:-1}" != "0" ]; then
+            exit 1
+          fi

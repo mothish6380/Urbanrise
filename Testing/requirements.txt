@@ -1,0 +1,7 @@
+pytest>=8.0
+selenium>=4.20
+requests>=2.31
+psutil>=5.9
+locust>=2.30
+openpyxl>=3.1
+SQLAlchemy>=2.0
