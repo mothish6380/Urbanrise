@@ -257,6 +257,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Urbanrise-QA-Report
-          path: Testing/Reports/
+          path: |
+            reports/Website_Complete_Testing_Report.xlsx
+            Testing/Reports/
           if-no-files-found: warn
           retention-days: 30
