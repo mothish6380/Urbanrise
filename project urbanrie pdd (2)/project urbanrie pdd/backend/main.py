@@ -1,9 +1,14 @@
 import os
 import random
+import re
+import secrets
 import smtplib
+import uuid
+from html import escape
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from flask import Flask, jsonify, request, send_from_directory
+import click
 from flask_cors import CORS
 from functools import wraps
 from dotenv import load_dotenv
@@ -17,6 +22,7 @@ load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
 
 EMAIL_USER = os.getenv("EMAIL_USER", "")
 EMAIL_PASS = os.getenv("EMAIL_PASS", "")
+EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -24,7 +30,12 @@ FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'u
 
 app = Flask(__name__, static_folder=FRONTEND_DIR)
 CORS(app)
-app.config['SECRET_KEY'] = 'urbanrise_super_secret_key_123'
+secret_key = os.getenv("SECRET_KEY")
+if not secret_key:
+    if os.getenv("APP_ENV", "development").lower() == "production":
+        raise RuntimeError("SECRET_KEY must be configured in production.")
+    secret_key = secrets.token_urlsafe(32)
+app.config["SECRET_KEY"] = secret_key
 
 
 # ─── Email Sender ────────────────────────────────────────────────────────────
@@ -104,14 +115,14 @@ def send_complaint_email(complaint) -> bool:
             <div style="padding:2rem;">
                 <p style="color:#94a3b8;font-size:0.95rem;margin:0 0 1rem;">A new complaint has been submitted by a resident:</p>
                 <div style="background:rgba(244,63,94,0.08);border:2px dashed rgba(244,63,94,0.3);border-radius:12px;padding:1.2rem;margin:1rem 0;">
-                    <p style="color:#e2e8f0;margin:0 0 0.5rem;"><strong>Name:</strong> {complaint.name}</p>
-                    <p style="color:#e2e8f0;margin:0 0 0.5rem;"><strong>Email:</strong> {complaint.email}</p>
-                    <p style="color:#e2e8f0;margin:0 0 0.5rem;"><strong>Unit:</strong> {complaint.apartment_number}</p>
-                    <p style="color:#e2e8f0;margin:0 0 0.5rem;"><strong>Category:</strong> {complaint.category}</p>
-                    <p style="color:#e2e8f0;margin:0 0 0.5rem;"><strong>Date:</strong> {complaint.created_at}</p>
+                    <p style="color:#e2e8f0;margin:0 0 0.5rem;"><strong>Name:</strong> {escape(complaint.name or "")}</p>
+                    <p style="color:#e2e8f0;margin:0 0 0.5rem;"><strong>Email:</strong> {escape(complaint.email or "")}</p>
+                    <p style="color:#e2e8f0;margin:0 0 0.5rem;"><strong>Unit:</strong> {escape(complaint.apartment_number or "")}</p>
+                    <p style="color:#e2e8f0;margin:0 0 0.5rem;"><strong>Category:</strong> {escape(complaint.category or "")}</p>
+                    <p style="color:#e2e8f0;margin:0 0 0.5rem;"><strong>Date:</strong> {escape(complaint.created_at or "")}</p>
                     <div style="margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
                         <p style="color:#94a3b8;margin:0 0 0.5rem;font-size:0.85rem;">Description:</p>
-                        <p style="color:white;margin:0;font-size:0.95rem;">{complaint.complaint_description}</p>
+                        <p style="color:white;margin:0;font-size:0.95rem;">{escape(complaint.complaint_description or "")}</p>
                     </div>
                 </div>
                 <p style="color:#475569;font-size:0.75rem;margin-top:1.5rem;border-top:1px solid #1e293b;padding-top:1rem;text-align:center;">
@@ -220,37 +231,75 @@ def seed_db():
     finally:
         db.close()
 
-seed_db()
+if os.getenv("SEED_DEMO_DATA", "").lower() in {"1", "true", "yes"}:
+    seed_db()
 
 
 # ─── Auth Decorator ─────────────────────────────────────────────────────────
 def token_required(f):
     @wraps(f)
     def decorated(*args, **kwargs):
-        token = None
-        if 'Authorization' in request.headers:
-            auth = request.headers['Authorization']
-            if auth.startswith('Bearer '):
-                token = auth.split(" ")[1]
-        if not token:
+        auth = request.headers.get("Authorization", "")
+        scheme, separator, token = auth.partition(" ")
+        if scheme.lower() != "bearer" or not separator or not token.strip():
             return jsonify({'message': 'Token is missing!'}), 401
-        if token == 'fake-jwt-token-12345':
-            db = database.SessionLocal()
-            current_user = db.query(models.User).first()
-            db.close()
-            return f(current_user, *args, **kwargs)
-            
         try:
-            data = jwt.decode(token, app.config['SECRET_KEY'], algorithms=["HS256"])
+            data = jwt.decode(token.strip(), app.config["SECRET_KEY"], algorithms=["HS256"])
+            user_id = data.get("user_id")
+            if type(user_id) is not int:
+                raise jwt.InvalidTokenError("Missing user id")
             db = database.SessionLocal()
-            current_user = db.query(models.User).filter(models.User.id == data['user_id']).first()
-            db.close()
-            if not current_user:
-                raise Exception("User not found")
-        except Exception:
+            try:
+                current_user = db.query(models.User).filter(models.User.id == user_id).first()
+            finally:
+                db.close()
+            if current_user is None:
+                raise jwt.InvalidTokenError("User not found")
+        except (jwt.InvalidTokenError, TypeError, ValueError):
             return jsonify({'message': 'Token is invalid!'}), 401
         return f(current_user, *args, **kwargs)
     return decorated
+
+
+def roles_required(*roles):
+    def decorator(f):
+        @wraps(f)
+        @token_required
+        def decorated(current_user, *args, **kwargs):
+            if current_user.role not in roles:
+                return jsonify({"message": "You do not have permission to access this resource."}), 403
+            return f(current_user, *args, **kwargs)
+        return decorated
+    return decorator
+
+
+def request_json_object():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return None
+    return data
+
+
+@app.cli.command("create-admin")
+@click.option("--email", required=True)
+@click.option("--name", required=True)
+def create_admin_account(email, name):
+    email = email.strip().lower()
+    name = name.strip()
+    if not EMAIL_PATTERN.fullmatch(email) or not name:
+        raise click.ClickException("A valid email address and non-empty name are required.")
+
+    db = database.SessionLocal()
+    try:
+        existing = db.query(models.User).filter(models.User.email.ilike(email)).first()
+        if existing is not None:
+            raise click.ClickException("An account already exists for that email.")
+        admin = models.User(name=name, email=email, role="admin")
+        db.add(admin)
+        db.commit()
+    finally:
+        db.close()
+    click.echo("Administrator account created; sign-in uses email OTP.")
 
 
 # ─── Frontend ────────────────────────────────────────────────────────────────
@@ -266,92 +315,115 @@ def serve_frontend(filename):
 # ─── OTP Auth ────────────────────────────────────────────────────────────────
 @app.route("/api/send-otp", methods=["POST"])
 def send_otp():
-    data = request.json
-    email = data.get('email', '').strip().lower()
+    data = request_json_object()
+    if data is None:
+        return jsonify({"message": "A JSON object is required."}), 400
+    raw_email = data.get("email")
+    email = raw_email.strip().lower() if isinstance(raw_email, str) else ""
 
-    if not email or '@' not in email:
+    if not EMAIL_PATTERN.fullmatch(email):
         return jsonify({'message': 'Valid email address required'}), 400
 
     db = database.SessionLocal()
-    user = db.query(models.User).filter(models.User.email == email).first()
+    try:
+        user = db.query(models.User).filter(models.User.email.ilike(email)).first()
+        if user is None:
+            if data.get("role", "resident") != "resident":
+                return jsonify({"message": "Only resident accounts can self-register."}), 403
+            name = data.get("name")
+            if not isinstance(name, str) or not name.strip():
+                return jsonify({"message": "Name is required to register."}), 400
+            user = models.User(name=name.strip(), email=email, role="resident")
+            db.add(user)
 
-    otp = str(random.randint(100000, 999999))
-    expiry = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=5)).isoformat()
-
-    if user:
+        otp = str(secrets.randbelow(900000) + 100000)
+        expiry = (
+            datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=5)
+        ).isoformat()
         user.otp = otp
         user.otp_expiry = expiry
-    else:
-        name = data.get('name', 'User')
-        role = data.get('role', 'guard')
-        user = models.User(name=name, email=email, role=role, otp=otp, otp_expiry=expiry)
-        db.add(user)
-
-    db.commit()
-    db.close()
+        db.commit()
+    finally:
+        db.close()
 
     success = send_otp_email(email, otp)
     if not success:
+        db = database.SessionLocal()
+        try:
+            user = db.query(models.User).filter(models.User.email.ilike(email)).first()
+            if user is not None and user.otp == otp:
+                user.otp = None
+                user.otp_expiry = None
+                db.commit()
+        finally:
+            db.close()
         return jsonify({'message': 'Failed to send email. Check SMTP credentials.'}), 500
 
-    return jsonify({'message': f'OTP sent to {email}'}), 200
+    return jsonify({'message': 'OTP sent.'}), 200
 
 
 @app.route("/api/verify-otp", methods=["POST"])
 def verify_otp():
-    data = request.json
-    email = data.get('email', '').strip().lower()
-    entered_otp = data.get('otp', '').strip()
+    data = request_json_object()
+    if data is None:
+        return jsonify({"message": "A JSON object is required."}), 400
+    raw_email = data.get("email")
+    raw_otp = data.get("otp")
+    email = raw_email.strip().lower() if isinstance(raw_email, str) else ""
+    entered_otp = raw_otp.strip() if isinstance(raw_otp, str) else ""
 
-    if not email or not entered_otp:
+    if not EMAIL_PATTERN.fullmatch(email) or not entered_otp:
         return jsonify({'message': 'Email and OTP required'}), 400
 
     db = database.SessionLocal()
-    user = db.query(models.User).filter(models.User.email == email).first()
+    try:
+        user = db.query(models.User).filter(models.User.email.ilike(email)).first()
+        if user is None:
+            return jsonify({'message': 'User not found. Please register first.'}), 404
 
-    if not user:
-        db.close()
-        return jsonify({'message': 'User not found. Please register first.'}), 404
+        if not user.otp or not secrets.compare_digest(user.otp, entered_otp):
+            return jsonify({'message': 'Invalid OTP. Please try again.'}), 401
 
-    if user.otp != entered_otp:
-        db.close()
-        return jsonify({'message': 'Invalid OTP. Please try again.'}), 401
+        try:
+            expiry = datetime.datetime.fromisoformat(user.otp_expiry or "")
+        except ValueError:
+            return jsonify({'message': 'OTP expired. Please request a new one.'}), 401
 
-    if user.otp_expiry:
-        expiry = datetime.datetime.fromisoformat(user.otp_expiry)
         now = datetime.datetime.now(datetime.timezone.utc)
         if expiry.tzinfo is None:
             expiry = expiry.replace(tzinfo=datetime.timezone.utc)
-        if now > expiry:
-            db.close()
+        if now >= expiry:
+            user.otp = None
+            user.otp_expiry = None
+            db.commit()
             return jsonify({'message': 'OTP expired. Please request a new one.'}), 401
 
-    # Clear OTP after successful verification
-    user.otp = None
-    user.otp_expiry = None
-    db.commit()
+        user.otp = None
+        user.otp_expiry = None
+        db.commit()
 
-    token = jwt.encode({
-        'user_id': user.id,
-        'role': user.role,
-        'exp': datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=24)
-    }, app.config['SECRET_KEY'], algorithm="HS256")
+        token = jwt.encode({
+            'user_id': user.id,
+            'role': user.role,
+            'exp': now + datetime.timedelta(hours=24)
+        }, app.config['SECRET_KEY'], algorithm="HS256")
 
-    result = {'token': token, 'role': user.role, 'username': user.name, 'email': user.email}
-    db.close()
-    return jsonify(result), 200
+        result = {'token': token, 'role': user.role, 'username': user.name, 'email': user.email}
+        return jsonify(result), 200
+    finally:
+        db.close()
 
 
 # ─── Blocks ──────────────────────────────────────────────────────────────────
 @app.route("/api/blocks", methods=["GET"])
-@token_required
+@roles_required("admin")
 def get_blocks(cu):
     db = database.SessionLocal()
     blocks = db.query(models.Block).all()
     db.close()
     return jsonify([b.to_dict() for b in blocks])
 @app.route("/api/blocks/<string:bid>/houses", methods=["GET"])
-@token_required
+@roles_required("admin")
 def get_block_houses(cu, bid):
     db = database.SessionLocal()
     houses = db.query(models.House).filter(models.House.block_id == bid).all()
@@ -359,7 +431,7 @@ def get_block_houses(cu, bid):
     return jsonify([h.to_dict() for h in houses])
 
 @app.route("/api/houses/<string:hid>", methods=["PUT"])
-@token_required
+@roles_required("admin")
 def update_house(cu, hid):
     db = database.SessionLocal()
     data = request.json
@@ -379,7 +451,7 @@ def update_house(cu, hid):
 
 # ─── Staff ───────────────────────────────────────────────────────────────────
 @app.route("/api/staff", methods=["GET"])
-@token_required
+@roles_required("admin")
 def get_staff(cu):
     db = database.SessionLocal()
     q = db.query(models.Staff)
@@ -390,7 +462,7 @@ def get_staff(cu):
     return jsonify([s.to_dict() for s in staff])
 
 @app.route("/api/staff", methods=["POST"])
-@token_required
+@roles_required("admin")
 def create_staff(cu):
     db = database.SessionLocal()
     s = models.Staff(**request.json)
@@ -399,7 +471,7 @@ def create_staff(cu):
     return jsonify(r), 201
 
 @app.route("/api/staff/<int:sid>", methods=["PUT"])
-@token_required
+@roles_required("admin")
 def update_staff(cu, sid):
     db = database.SessionLocal()
     s = db.query(models.Staff).filter(models.Staff.id == sid).first()
@@ -411,7 +483,7 @@ def update_staff(cu, sid):
 
 # ─── Guest Passes ────────────────────────────────────────────────────────────
 @app.route("/api/guests", methods=["GET"])
-@token_required
+@roles_required("admin")
 def get_guests(cu):
     db = database.SessionLocal()
     g = db.query(models.GuestPass).all()
@@ -419,7 +491,7 @@ def get_guests(cu):
     return jsonify([x.to_dict() for x in g])
 
 @app.route("/api/guests", methods=["POST"])
-@token_required
+@roles_required("admin")
 def create_guest(cu):
     db = database.SessionLocal()
     g = models.GuestPass(**request.json)
@@ -435,76 +507,102 @@ def create_guest(cu):
 @token_required
 def get_complaints(cu):
     db = database.SessionLocal()
-    c = db.query(models.Complaint).all()
-    db.close()
-    return jsonify([x.to_dict() for x in c])
+    try:
+        query = db.query(models.Complaint)
+        if cu.role == "resident":
+            query = query.filter(models.Complaint.email.ilike(cu.email))
+        elif cu.role != "admin":
+            return jsonify({"message": "You do not have permission to access complaints."}), 403
+        complaints = query.order_by(models.Complaint.created_at.desc()).all()
+        return jsonify([complaint.to_dict() for complaint in complaints])
+    finally:
+        db.close()
 
 @app.route("/api/complaints", methods=["POST"])
-def create_complaint():
-    # Public endpoint - no @token_required so residents can submit
-    db = database.SessionLocal()
-    data = request.json
-    
-    # Map Android app keys to backend keys if necessary
-    name = data.get('name') or data.get('resident', 'Unknown')
-    email = data.get('email', 'no-email@example.com')
-    apartment_number = data.get('apartment_number') or data.get('unit', 'Unknown')
-    category = data.get('category', 'Other')
-    desc = data.get('complaint_description') or data.get('desc', '')
-    if data.get('title'):
-        desc = f"{data.get('title')} - {desc}"
+@roles_required("resident")
+def create_complaint(cu):
+    data = request_json_object()
+    if data is None:
+        return jsonify({"message": "A JSON object is required."}), 400
 
-    c = models.Complaint(
-        name=name,
-        email=email,
-        apartment_number=apartment_number,
-        category=category,
-        complaint_description=desc
-    )
-    
-    if not c.id:
-        c.id = 'CP' + str(random.randint(100, 999))
-    if not c.status:
-        c.status = 'Pending'
-    if not c.created_at:
-        c.created_at = datetime.datetime.now().strftime("%Y-%m-%d")
-        
-    db.add(c)
-    db.commit()
-    db.refresh(c)
-    r = c.to_dict()
-    db.close()
-    
-    # Send email notification in the background
+    apartment_number = data.get("apartment_number") or data.get("unit")
+    category = data.get("category")
+    description = data.get("complaint_description") or data.get("desc") or ""
+    title = data.get("title", "")
+    if isinstance(title, str) and title.strip():
+        description = f"{title.strip()} - {description}" if description else title.strip()
+
+    if not isinstance(apartment_number, str) or not apartment_number.strip():
+        return jsonify({"message": "Apartment number is required."}), 400
+    if not isinstance(category, str) or not category.strip():
+        return jsonify({"message": "Category is required."}), 400
+    if not isinstance(description, str) or not description.strip():
+        return jsonify({"message": "Complaint description is required."}), 400
+    if len(apartment_number) > 64 or len(category) > 120 or len(description) > 5000:
+        return jsonify({"message": "Complaint fields exceed the allowed length."}), 400
+
+    db = database.SessionLocal()
+    try:
+        complaint = models.Complaint(
+            id=f"CP{uuid.uuid4().hex[:12].upper()}",
+            name=cu.name,
+            email=cu.email,
+            apartment_number=apartment_number.strip(),
+            category=category.strip(),
+            complaint_description=description.strip(),
+            status="Pending",
+            created_at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
+        )
+        db.add(complaint)
+        db.commit()
+        db.refresh(complaint)
+        result = complaint.to_dict()
+    finally:
+        db.close()
+
     try:
         import threading
-        threading.Thread(target=send_complaint_email, args=(c,)).start()
+        threading.Thread(target=send_complaint_email, args=(complaint,), daemon=True).start()
     except Exception as e:
         print(f"Failed to start email thread: {e}")
-        
-    return jsonify(r), 201
+    return jsonify(result), 201
 
 @app.route("/api/complaints/<string:cid>", methods=["PUT"])
-@token_required
+@roles_required("admin")
 def update_complaint(cu, cid):
+    data = request_json_object()
+    if data is None:
+        return jsonify({"message": "A JSON object is required."}), 400
+    status = data.get("status")
+    if not isinstance(status, str) or status not in {"Pending", "In Progress", "Resolved"}:
+        return jsonify({"message": "A valid complaint status is required."}), 400
+
     db = database.SessionLocal()
-    c = db.query(models.Complaint).filter(models.Complaint.id == cid).first()
-    if not c: db.close(); return jsonify({"error": "Not found"}), 404
-    for k, v in request.json.items(): setattr(c, k, v)
-    db.commit(); db.refresh(c); r = c.to_dict(); db.close()
-    return jsonify(r)
+    try:
+        complaint = db.query(models.Complaint).filter(models.Complaint.id == cid).first()
+        if complaint is None:
+            return jsonify({"error": "Not found"}), 404
+        complaint.status = status
+        db.commit()
+        db.refresh(complaint)
+        return jsonify(complaint.to_dict())
+    finally:
+        db.close()
 
 @app.route("/api/complaints/<string:cid>", methods=["DELETE"])
-@token_required
+@roles_required("admin")
 def delete_complaint(cu, cid):
     db = database.SessionLocal()
-    c = db.query(models.Complaint).filter(models.Complaint.id == cid).first()
-    if not c: db.close(); return jsonify({"error": "Not found"}), 404
-    db.delete(c)
-    db.commit()
-    db.close()
-    return jsonify({"message": "Complaint deleted successfully"})
+    try:
+        complaint = db.query(models.Complaint).filter(models.Complaint.id == cid).first()
+        if complaint is None:
+            return jsonify({"error": "Not found"}), 404
+        db.delete(complaint)
+        db.commit()
+        return jsonify({"message": "Complaint deleted successfully"})
+    finally:
+        db.close()
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000, debug=True)
+    app.run(host="0.0.0.0", port=8000, debug=False)

@@ -176,7 +176,6 @@ def style_sheet(ws):
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = ws.dimensions
     ws.sheet_view.showGridLines = False
-    headers = [cell.value for cell in ws[1]]
     for cell in ws[1]:
         cell.font = Font(bold=True, color="FFFFFF")
         cell.fill = PatternFill("solid", fgColor="1F4E78")
@@ -199,7 +198,7 @@ def main():
     summary.append(["Total Test Cases", len(rows)])
     summary.append(["Automation Tool", "Python + Selenium + pytest"])
     summary.append(["Target URL", "http://127.0.0.1:8000"])
-    summary.append(["Generated On", "2026-12-11"])
+    summary.append(["Generated On", "2026-12-14"])
     summary["A1"].font = Font(bold=True, size=16, color="FFFFFF")
     summary["A1"].fill = PatternFill("solid", fgColor="1F4E78")
     summary.column_dimensions["A"].width = 28

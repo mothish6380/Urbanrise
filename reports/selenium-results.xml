@@ -1,0 +1,859 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="225" time="444.093" timestamp="2026-12-14T22:31:34.163924+05:30" hostname="mothish"><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[-]" time="6.416" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[- ]" time="1.324" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[-wrong]" time="1.171" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[-ADMIN123]" time="1.283" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[-admin123 ]" time="1.259" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[-admin123&lt;script&gt;]" time="1.687" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[ -]" time="1.377" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[ - ]" time="1.308" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[ -wrong]" time="1.370" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[ -ADMIN123]" time="1.511" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[ -admin123 ]" time="1.354" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[ -admin123&lt;script&gt;]" time="1.430" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin-]" time="1.268" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin- ]" time="1.302" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin-wrong]" time="1.991" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin-ADMIN123]" time="2.338" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin-admin123 ]" time="2.756" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin-admin123&lt;script&gt;]" time="3.295" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@-]" time="1.842" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@- ]" time="1.329" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@-wrong]" time="2.038" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@-ADMIN123]" time="2.010" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@-admin123 ]" time="1.891" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@-admin123&lt;script&gt;]" time="1.800" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[@urbanrise.com-]" time="1.521" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[@urbanrise.com- ]" time="1.482" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[@urbanrise.com-wrong]" time="2.018" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[@urbanrise.com-ADMIN123]" time="1.730" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[@urbanrise.com-admin123 ]" time="1.915" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[@urbanrise.com-admin123&lt;script&gt;]" time="1.874" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise-]" time="1.719" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise- ]" time="1.743" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise-wrong]" time="1.738" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise-ADMIN123]" time="1.658" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise-admin123 ]" time="1.686" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise-admin123&lt;script&gt;]" time="1.786" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin urbanrise.com-]" time="1.122" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin urbanrise.com- ]" time="1.141" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin urbanrise.com-wrong]" time="1.891" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin urbanrise.com-ADMIN123]" time="1.786" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin urbanrise.com-admin123 ]" time="1.681" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin urbanrise.com-admin123&lt;script&gt;]" time="1.842" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise..com-]" time="1.119" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise..com- ]" time="1.192" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise..com-wrong]" time="1.637" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise..com-ADMIN123]" time="1.652" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise..com-admin123 ]" time="2.036" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@urbanrise..com-admin123&lt;script&gt;]" time="2.084" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@@urbanrise.com-]" time="1.270" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@@urbanrise.com- ]" time="1.143" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@@urbanrise.com-wrong]" time="1.817" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@@urbanrise.com-ADMIN123]" time="1.686" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@@urbanrise.com-admin123 ]" time="1.761" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[admin@@urbanrise.com-admin123&lt;script&gt;]" time="1.836" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[&lt;script&gt;@urbanrise.com-]" time="1.464" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[&lt;script&gt;@urbanrise.com- ]" time="1.772" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[&lt;script&gt;@urbanrise.com-wrong]" time="2.568" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[&lt;script&gt;@urbanrise.com-ADMIN123]" time="2.039" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[&lt;script&gt;@urbanrise.com-admin123 ]" time="1.702" /><testcase classname="test_urbanrise_selenium" name="test_login_rejects_invalid_email_password_combinations[&lt;script&gt;@urbanrise.com-admin123&lt;script&gt;]" time="1.772" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[-]" time="3.074" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[- ]" time="2.110" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[-A]" time="1.976" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[-Test User]" time="2.035" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[-O'Connor]" time="2.415" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[-User &lt;script&gt;]" time="4.698" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[ -]" time="5.592" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[ - ]" time="2.947" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[ -A]" time="4.128" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[ -Test User]" time="2.650" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[ -O'Connor]" time="2.475" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[ -User &lt;script&gt;]" time="2.520" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[invalid-]" time="2.221" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[invalid- ]" time="2.161" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[invalid-A]" time="2.509" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[invalid-Test User]" time="2.733" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[invalid-O'Connor]" time="2.191" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[invalid-User &lt;script&gt;]" time="2.232" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@-]" time="2.207" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@- ]" time="2.350" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@-A]" time="2.074" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@-Test User]" time="2.161" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@-O'Connor]" time="2.313" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@-User &lt;script&gt;]" time="2.160" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[@example.com-]" time="2.209" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[@example.com- ]" time="2.192" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[@example.com-A]" time="2.371" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[@example.com-Test User]" time="2.267" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[@example.com-O'Connor]" time="2.226" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[@example.com-User &lt;script&gt;]" time="2.174" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example-]" time="1.837" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example- ]" time="2.061" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example-A]" time="2.116" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example-Test User]" time="3.863" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example-O'Connor]" time="3.087" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example-User &lt;script&gt;]" time="2.803" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name example.com-]" time="2.740" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name example.com- ]" time="2.815" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name example.com-A]" time="2.241" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name example.com-Test User]" time="5.189" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name example.com-O'Connor]" time="4.020" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name example.com-User &lt;script&gt;]" time="3.338" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@@example.com-]" time="4.573" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@@example.com- ]" time="2.722" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@@example.com-A]" time="2.267" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@@example.com-Test User]" time="2.510" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@@example.com-O'Connor]" time="2.545" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@@example.com-User &lt;script&gt;]" time="2.595" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example..com-]" time="2.821" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example..com- ]" time="4.866" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example..com-A]" time="4.213" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example..com-Test User]" time="4.446" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example..com-O'Connor]" time="5.327" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[name@example..com-User &lt;script&gt;]" time="3.901" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[&lt;script&gt;@example.com-]" time="3.112" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[&lt;script&gt;@example.com- ]" time="2.612" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[&lt;script&gt;@example.com-A]" time="2.689" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[&lt;script&gt;@example.com-Test User]" time="2.689" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[&lt;script&gt;@example.com-O'Connor]" time="2.366" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_invalid_email_or_name[&lt;script&gt;@example.com-User &lt;script&gt;]" time="2.415" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[-]" time="1.872" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[-resident]" time="2.048" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[-resident@]" time="1.951" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[-@example.com]" time="2.007" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[-resident example@example.com]" time="2.025" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[-resident@example,com]" time="1.838" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[ -]" time="1.747" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[ -resident]" time="2.070" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[ -resident@]" time="1.776" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[ -@example.com]" time="1.767" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[ -resident example@example.com]" time="1.915" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[ -resident@example,com]" time="1.840" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[A-]" time="2.120" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[A-resident]" time="2.169" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[A-resident@]" time="2.104" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[A-@example.com]" time="2.143" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[A-resident example@example.com]" time="2.087" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[A-resident@example,com]" time="2.493" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident One-]" time="2.055" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident One-resident]" time="1.872" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident One-resident@]" time="2.030" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident One-@example.com]" time="1.896" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident One-resident example@example.com]" time="2.029" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident One-resident@example,com]" time="1.985" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[O'Connor-]" time="2.053" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[O'Connor-resident]" time="1.905" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[O'Connor-resident@]" time="2.007" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[O'Connor-@example.com]" time="1.900" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[O'Connor-resident example@example.com]" time="1.466" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[O'Connor-resident@example,com]" time="2.083" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident &lt;script&gt;-]" time="2.500" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident &lt;script&gt;-resident]" time="2.036" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident &lt;script&gt;-resident@]" time="2.013" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident &lt;script&gt;-@example.com]" time="2.854" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident &lt;script&gt;-resident example@example.com]" time="2.184" /><testcase classname="test_urbanrise_selenium" name="test_complaint_native_validation_rejects_invalid_email[Resident &lt;script&gt;-resident@example,com]" time="2.834" /><testcase classname="test_urbanrise_selenium" name="test_login_page_contains_expected_element[loginEmail-input]" time="0.329" /><testcase classname="test_urbanrise_selenium" name="test_login_page_contains_expected_element[loginPassword-input]" time="0.270" /><testcase classname="test_urbanrise_selenium" name="test_login_page_contains_expected_element[loginBtn-button]" time="0.542" /><testcase classname="test_urbanrise_selenium" name="test_login_page_contains_expected_element[forgotPasswordStep-div]" time="0.336" /><testcase classname="test_urbanrise_selenium" name="test_login_page_contains_expected_element[signupStep-div]" time="0.322" /><testcase classname="test_urbanrise_selenium" name="test_login_page_contains_expected_element[toggleLink-a]" time="0.317" /><testcase classname="test_urbanrise_selenium" name="test_complaint_page_contains_expected_element[complaintForm-form]" time="0.251" /><testcase classname="test_urbanrise_selenium" name="test_complaint_page_contains_expected_element[name-input]" time="0.873" /><testcase classname="test_urbanrise_selenium" name="test_complaint_page_contains_expected_element[email-input]" time="0.790" /><testcase classname="test_urbanrise_selenium" name="test_complaint_page_contains_expected_element[apt-input]" time="0.838" /><testcase classname="test_urbanrise_selenium" name="test_complaint_page_contains_expected_element[category-select]" time="0.819" /><testcase classname="test_urbanrise_selenium" name="test_complaint_page_contains_expected_element[desc-textarea]" time="0.801" /><testcase classname="test_urbanrise_selenium" name="test_complaint_page_contains_expected_element[submitBtn-button]" time="0.801" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[view-buildings-div]" time="0.743" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[view-staff-div]" time="0.540" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[view-attendance-div]" time="0.391" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[view-guests-div]" time="0.348" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[view-complaints-div]" time="0.454" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[view-profile-div]" time="0.324" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[changePasswordModal-div]" time="0.490" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[houseModal-div]" time="0.375" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[staffModal-div]" time="0.565" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[guestPassModal-div]" time="0.355" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[attendanceModal-div]" time="0.372" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_contains_expected_element[complaintModal-div]" time="0.435" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_navigation_opens_target_view[Buildings-view-buildings]" time="1.453"><failure message="selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href=&quot;#&quot; class=&quot;nav-item active&quot; onclick=&quot;navigate('buildings', this)&quot;&gt;...&lt;/a&gt; is not clickable at point (129, 118). Other element would receive the click: &lt;div id=&quot;splashScreen&quot; class=&quot;splash-screen&quot;&gt;...&lt;/div&gt;&#10;  (Session info: chrome=158.0.8127.108)&#10;Stacktrace:&#10;Symbols not available. Dumping unresolved backtrace:&#10;&#09;(No symbol) [0x7ff72f8d2c85]&#10;&#09;(No symbol) [0x7ff72f7d4b20]&#10;[+22 more lines; full report in element text]">browser = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="4af89b7d9c42a48cc4fd5b0f4b832c3c")&gt;
+label = 'Buildings', target_id = 'view-buildings'
+
+    @pytest.mark.dashboard
+    @pytest.mark.parametrize("label,target_id", NAVIGATION_CASES)
+    def test_dashboard_navigation_opens_target_view(browser, label, target_id):
+        open_page(browser, "index.html")
+&gt;       click(browser, (By.LINK_TEXT, label))
+
+selenium_tests\test_urbanrise_selenium.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+selenium_tests\test_urbanrise_selenium.py:22: in click
+    wait_for(browser).until(EC.element_to_be_clickable(locator)).click()
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:94: in click
+    self._execute(Command.CLICK_ELEMENT)
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:395: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webdriver.py:347: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x00000242CCAF96A0&gt;
+response = {'status': 400, 'value': '{"value":{"error":"element click intercepted","message":"element click intercepted: Element ...2f7ded64]\\n\\t(No symbol) [0x7ff72f7c796c]\\n\\t(No symbol) [0x7ffae477dda7]\\n\\t(No symbol) [0x7ffae50d9c6c]\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -&gt; None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href="#" class="nav-item active" onclick="navigate('buildings', this)"&gt;...&lt;/a&gt; is not clickable at point (129, 118). Other element would receive the click: &lt;div id="splashScreen" class="splash-screen"&gt;...&lt;/div&gt;
+E         (Session info: chrome=158.0.8127.108)
+E       Stacktrace:
+E       Symbols not available. Dumping unresolved backtrace:
+E       	(No symbol) [0x7ff72f8d2c85]
+E       	(No symbol) [0x7ff72f7d4b20]
+E       	(No symbol) [0x7ff72f644313]
+E       	(No symbol) [0x7ff72fe55a42]
+E       	(No symbol) [0x7ff72fe5405a]
+E       	(No symbol) [0x7ff72fe51f4f]
+E       	(No symbol) [0x7ff72fe516e0]
+E       	(No symbol) [0x7ff72fe46362]
+E       	(No symbol) [0x7ff72fe62b4a]
+E       	(No symbol) [0x7ff72fe45da9]
+E       	(No symbol) [0x7ff72fe45d40]
+E       	(No symbol) [0x7ff72f678551]
+E       	(No symbol) [0x7ff72f65d3f1]
+E       	(No symbol) [0x7ff72f65e723]
+E       	(No symbol) [0x7ff72fd36cdf]
+E       	(No symbol) [0x7ff72fd583b8]
+E       	(No symbol) [0x7ff72fd4ca88]
+E       	(No symbol) [0x7ff72f9faede]
+E       	(No symbol) [0x7ff72f7e4003]
+E       	(No symbol) [0x7ff72f7debd4]
+E       	(No symbol) [0x7ff72f7ded64]
+E       	(No symbol) [0x7ff72f7c796c]
+E       	(No symbol) [0x7ffae477dda7]
+E       	(No symbol) [0x7ffae50d9c6c]
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\errorhandler.py:229: ElementClickInterceptedException</failure></testcase><testcase classname="test_urbanrise_selenium" name="test_dashboard_navigation_opens_target_view[Staff Management-view-staff]" time="1.473"><failure message="selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href=&quot;#&quot; class=&quot;nav-item&quot; onclick=&quot;navigate('staff', this)&quot;&gt;...&lt;/a&gt; is not clickable at point (129, 174). Other element would receive the click: &lt;div id=&quot;splashScreen&quot; class=&quot;splash-screen&quot;&gt;...&lt;/div&gt;&#10;  (Session info: chrome=158.0.8127.108)&#10;Stacktrace:&#10;Symbols not available. Dumping unresolved backtrace:&#10;&#09;(No symbol) [0x7ff72f8d2c85]&#10;&#09;(No symbol) [0x7ff72f7d4b20]&#10;[+22 more lines; full report in element text]">browser = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="4af89b7d9c42a48cc4fd5b0f4b832c3c")&gt;
+label = 'Staff Management', target_id = 'view-staff'
+
+    @pytest.mark.dashboard
+    @pytest.mark.parametrize("label,target_id", NAVIGATION_CASES)
+    def test_dashboard_navigation_opens_target_view(browser, label, target_id):
+        open_page(browser, "index.html")
+&gt;       click(browser, (By.LINK_TEXT, label))
+
+selenium_tests\test_urbanrise_selenium.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+selenium_tests\test_urbanrise_selenium.py:22: in click
+    wait_for(browser).until(EC.element_to_be_clickable(locator)).click()
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:94: in click
+    self._execute(Command.CLICK_ELEMENT)
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:395: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webdriver.py:347: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x00000242CCAF96A0&gt;
+response = {'status': 400, 'value': '{"value":{"error":"element click intercepted","message":"element click intercepted: Element ...2f7ded64]\\n\\t(No symbol) [0x7ff72f7c796c]\\n\\t(No symbol) [0x7ffae477dda7]\\n\\t(No symbol) [0x7ffae50d9c6c]\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -&gt; None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href="#" class="nav-item" onclick="navigate('staff', this)"&gt;...&lt;/a&gt; is not clickable at point (129, 174). Other element would receive the click: &lt;div id="splashScreen" class="splash-screen"&gt;...&lt;/div&gt;
+E         (Session info: chrome=158.0.8127.108)
+E       Stacktrace:
+E       Symbols not available. Dumping unresolved backtrace:
+E       	(No symbol) [0x7ff72f8d2c85]
+E       	(No symbol) [0x7ff72f7d4b20]
+E       	(No symbol) [0x7ff72f644313]
+E       	(No symbol) [0x7ff72fe55a42]
+E       	(No symbol) [0x7ff72fe5405a]
+E       	(No symbol) [0x7ff72fe51f4f]
+E       	(No symbol) [0x7ff72fe516e0]
+E       	(No symbol) [0x7ff72fe46362]
+E       	(No symbol) [0x7ff72fe62b4a]
+E       	(No symbol) [0x7ff72fe45da9]
+E       	(No symbol) [0x7ff72fe45d40]
+E       	(No symbol) [0x7ff72f678551]
+E       	(No symbol) [0x7ff72f65d3f1]
+E       	(No symbol) [0x7ff72f65e723]
+E       	(No symbol) [0x7ff72fd36cdf]
+E       	(No symbol) [0x7ff72fd583b8]
+E       	(No symbol) [0x7ff72fd4ca88]
+E       	(No symbol) [0x7ff72f9faede]
+E       	(No symbol) [0x7ff72f7e4003]
+E       	(No symbol) [0x7ff72f7debd4]
+E       	(No symbol) [0x7ff72f7ded64]
+E       	(No symbol) [0x7ff72f7c796c]
+E       	(No symbol) [0x7ffae477dda7]
+E       	(No symbol) [0x7ffae50d9c6c]
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\errorhandler.py:229: ElementClickInterceptedException</failure></testcase><testcase classname="test_urbanrise_selenium" name="test_dashboard_navigation_opens_target_view[Attendance-view-attendance]" time="1.680"><failure message="selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href=&quot;#&quot; class=&quot;nav-item&quot; onclick=&quot;navigate('attendance', this)&quot;&gt;...&lt;/a&gt; is not clickable at point (129, 230). Other element would receive the click: &lt;div id=&quot;splashScreen&quot; class=&quot;splash-screen&quot;&gt;...&lt;/div&gt;&#10;  (Session info: chrome=158.0.8127.108)&#10;Stacktrace:&#10;Symbols not available. Dumping unresolved backtrace:&#10;&#09;(No symbol) [0x7ff72f8d2c85]&#10;&#09;(No symbol) [0x7ff72f7d4b20]&#10;[+22 more lines; full report in element text]">browser = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="4af89b7d9c42a48cc4fd5b0f4b832c3c")&gt;
+label = 'Attendance', target_id = 'view-attendance'
+
+    @pytest.mark.dashboard
+    @pytest.mark.parametrize("label,target_id", NAVIGATION_CASES)
+    def test_dashboard_navigation_opens_target_view(browser, label, target_id):
+        open_page(browser, "index.html")
+&gt;       click(browser, (By.LINK_TEXT, label))
+
+selenium_tests\test_urbanrise_selenium.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+selenium_tests\test_urbanrise_selenium.py:22: in click
+    wait_for(browser).until(EC.element_to_be_clickable(locator)).click()
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:94: in click
+    self._execute(Command.CLICK_ELEMENT)
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:395: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webdriver.py:347: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x00000242CCAF96A0&gt;
+response = {'status': 400, 'value': '{"value":{"error":"element click intercepted","message":"element click intercepted: Element ...2f7ded64]\\n\\t(No symbol) [0x7ff72f7c796c]\\n\\t(No symbol) [0x7ffae477dda7]\\n\\t(No symbol) [0x7ffae50d9c6c]\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -&gt; None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href="#" class="nav-item" onclick="navigate('attendance', this)"&gt;...&lt;/a&gt; is not clickable at point (129, 230). Other element would receive the click: &lt;div id="splashScreen" class="splash-screen"&gt;...&lt;/div&gt;
+E         (Session info: chrome=158.0.8127.108)
+E       Stacktrace:
+E       Symbols not available. Dumping unresolved backtrace:
+E       	(No symbol) [0x7ff72f8d2c85]
+E       	(No symbol) [0x7ff72f7d4b20]
+E       	(No symbol) [0x7ff72f644313]
+E       	(No symbol) [0x7ff72fe55a42]
+E       	(No symbol) [0x7ff72fe5405a]
+E       	(No symbol) [0x7ff72fe51f4f]
+E       	(No symbol) [0x7ff72fe516e0]
+E       	(No symbol) [0x7ff72fe46362]
+E       	(No symbol) [0x7ff72fe62b4a]
+E       	(No symbol) [0x7ff72fe45da9]
+E       	(No symbol) [0x7ff72fe45d40]
+E       	(No symbol) [0x7ff72f678551]
+E       	(No symbol) [0x7ff72f65d3f1]
+E       	(No symbol) [0x7ff72f65e723]
+E       	(No symbol) [0x7ff72fd36cdf]
+E       	(No symbol) [0x7ff72fd583b8]
+E       	(No symbol) [0x7ff72fd4ca88]
+E       	(No symbol) [0x7ff72f9faede]
+E       	(No symbol) [0x7ff72f7e4003]
+E       	(No symbol) [0x7ff72f7debd4]
+E       	(No symbol) [0x7ff72f7ded64]
+E       	(No symbol) [0x7ff72f7c796c]
+E       	(No symbol) [0x7ffae477dda7]
+E       	(No symbol) [0x7ffae50d9c6c]
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\errorhandler.py:229: ElementClickInterceptedException</failure></testcase><testcase classname="test_urbanrise_selenium" name="test_dashboard_navigation_opens_target_view[Guest Pass-view-guests]" time="1.591"><failure message="selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href=&quot;#&quot; class=&quot;nav-item&quot; onclick=&quot;navigate('guests', this)&quot;&gt;...&lt;/a&gt; is not clickable at point (129, 286). Other element would receive the click: &lt;div id=&quot;splashScreen&quot; class=&quot;splash-screen&quot;&gt;...&lt;/div&gt;&#10;  (Session info: chrome=158.0.8127.108)&#10;Stacktrace:&#10;Symbols not available. Dumping unresolved backtrace:&#10;&#09;(No symbol) [0x7ff72f8d2c85]&#10;&#09;(No symbol) [0x7ff72f7d4b20]&#10;[+22 more lines; full report in element text]">browser = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="4af89b7d9c42a48cc4fd5b0f4b832c3c")&gt;
+label = 'Guest Pass', target_id = 'view-guests'
+
+    @pytest.mark.dashboard
+    @pytest.mark.parametrize("label,target_id", NAVIGATION_CASES)
+    def test_dashboard_navigation_opens_target_view(browser, label, target_id):
+        open_page(browser, "index.html")
+&gt;       click(browser, (By.LINK_TEXT, label))
+
+selenium_tests\test_urbanrise_selenium.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+selenium_tests\test_urbanrise_selenium.py:22: in click
+    wait_for(browser).until(EC.element_to_be_clickable(locator)).click()
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:94: in click
+    self._execute(Command.CLICK_ELEMENT)
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:395: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webdriver.py:347: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x00000242CCAF96A0&gt;
+response = {'status': 400, 'value': '{"value":{"error":"element click intercepted","message":"element click intercepted: Element ...2f7ded64]\\n\\t(No symbol) [0x7ff72f7c796c]\\n\\t(No symbol) [0x7ffae477dda7]\\n\\t(No symbol) [0x7ffae50d9c6c]\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -&gt; None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href="#" class="nav-item" onclick="navigate('guests', this)"&gt;...&lt;/a&gt; is not clickable at point (129, 286). Other element would receive the click: &lt;div id="splashScreen" class="splash-screen"&gt;...&lt;/div&gt;
+E         (Session info: chrome=158.0.8127.108)
+E       Stacktrace:
+E       Symbols not available. Dumping unresolved backtrace:
+E       	(No symbol) [0x7ff72f8d2c85]
+E       	(No symbol) [0x7ff72f7d4b20]
+E       	(No symbol) [0x7ff72f644313]
+E       	(No symbol) [0x7ff72fe55a42]
+E       	(No symbol) [0x7ff72fe5405a]
+E       	(No symbol) [0x7ff72fe51f4f]
+E       	(No symbol) [0x7ff72fe516e0]
+E       	(No symbol) [0x7ff72fe46362]
+E       	(No symbol) [0x7ff72fe62b4a]
+E       	(No symbol) [0x7ff72fe45da9]
+E       	(No symbol) [0x7ff72fe45d40]
+E       	(No symbol) [0x7ff72f678551]
+E       	(No symbol) [0x7ff72f65d3f1]
+E       	(No symbol) [0x7ff72f65e723]
+E       	(No symbol) [0x7ff72fd36cdf]
+E       	(No symbol) [0x7ff72fd583b8]
+E       	(No symbol) [0x7ff72fd4ca88]
+E       	(No symbol) [0x7ff72f9faede]
+E       	(No symbol) [0x7ff72f7e4003]
+E       	(No symbol) [0x7ff72f7debd4]
+E       	(No symbol) [0x7ff72f7ded64]
+E       	(No symbol) [0x7ff72f7c796c]
+E       	(No symbol) [0x7ffae477dda7]
+E       	(No symbol) [0x7ffae50d9c6c]
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\errorhandler.py:229: ElementClickInterceptedException</failure></testcase><testcase classname="test_urbanrise_selenium" name="test_dashboard_navigation_opens_target_view[Complaints-view-complaints]" time="1.538"><failure message="selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href=&quot;#&quot; class=&quot;nav-item&quot; onclick=&quot;navigate('complaints', this)&quot;&gt;...&lt;/a&gt; is not clickable at point (129, 342). Other element would receive the click: &lt;div id=&quot;splashScreen&quot; class=&quot;splash-screen&quot;&gt;...&lt;/div&gt;&#10;  (Session info: chrome=158.0.8127.108)&#10;Stacktrace:&#10;Symbols not available. Dumping unresolved backtrace:&#10;&#09;(No symbol) [0x7ff72f8d2c85]&#10;&#09;(No symbol) [0x7ff72f7d4b20]&#10;[+22 more lines; full report in element text]">browser = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="4af89b7d9c42a48cc4fd5b0f4b832c3c")&gt;
+label = 'Complaints', target_id = 'view-complaints'
+
+    @pytest.mark.dashboard
+    @pytest.mark.parametrize("label,target_id", NAVIGATION_CASES)
+    def test_dashboard_navigation_opens_target_view(browser, label, target_id):
+        open_page(browser, "index.html")
+&gt;       click(browser, (By.LINK_TEXT, label))
+
+selenium_tests\test_urbanrise_selenium.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+selenium_tests\test_urbanrise_selenium.py:22: in click
+    wait_for(browser).until(EC.element_to_be_clickable(locator)).click()
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:94: in click
+    self._execute(Command.CLICK_ELEMENT)
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:395: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webdriver.py:347: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x00000242CCAF96A0&gt;
+response = {'status': 400, 'value': '{"value":{"error":"element click intercepted","message":"element click intercepted: Element ...2f7ded64]\\n\\t(No symbol) [0x7ff72f7c796c]\\n\\t(No symbol) [0x7ffae477dda7]\\n\\t(No symbol) [0x7ffae50d9c6c]\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -&gt; None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href="#" class="nav-item" onclick="navigate('complaints', this)"&gt;...&lt;/a&gt; is not clickable at point (129, 342). Other element would receive the click: &lt;div id="splashScreen" class="splash-screen"&gt;...&lt;/div&gt;
+E         (Session info: chrome=158.0.8127.108)
+E       Stacktrace:
+E       Symbols not available. Dumping unresolved backtrace:
+E       	(No symbol) [0x7ff72f8d2c85]
+E       	(No symbol) [0x7ff72f7d4b20]
+E       	(No symbol) [0x7ff72f644313]
+E       	(No symbol) [0x7ff72fe55a42]
+E       	(No symbol) [0x7ff72fe5405a]
+E       	(No symbol) [0x7ff72fe51f4f]
+E       	(No symbol) [0x7ff72fe516e0]
+E       	(No symbol) [0x7ff72fe46362]
+E       	(No symbol) [0x7ff72fe62b4a]
+E       	(No symbol) [0x7ff72fe45da9]
+E       	(No symbol) [0x7ff72fe45d40]
+E       	(No symbol) [0x7ff72f678551]
+E       	(No symbol) [0x7ff72f65d3f1]
+E       	(No symbol) [0x7ff72f65e723]
+E       	(No symbol) [0x7ff72fd36cdf]
+E       	(No symbol) [0x7ff72fd583b8]
+E       	(No symbol) [0x7ff72fd4ca88]
+E       	(No symbol) [0x7ff72f9faede]
+E       	(No symbol) [0x7ff72f7e4003]
+E       	(No symbol) [0x7ff72f7debd4]
+E       	(No symbol) [0x7ff72f7ded64]
+E       	(No symbol) [0x7ff72f7c796c]
+E       	(No symbol) [0x7ffae477dda7]
+E       	(No symbol) [0x7ffae50d9c6c]
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\errorhandler.py:229: ElementClickInterceptedException</failure></testcase><testcase classname="test_urbanrise_selenium" name="test_dashboard_navigation_opens_target_view[Profile-view-profile]" time="1.610"><failure message="selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href=&quot;#&quot; class=&quot;nav-item&quot; onclick=&quot;navigate('profile', this)&quot;&gt;...&lt;/a&gt; is not clickable at point (129, 398). Other element would receive the click: &lt;div id=&quot;splashScreen&quot; class=&quot;splash-screen&quot;&gt;...&lt;/div&gt;&#10;  (Session info: chrome=158.0.8127.108)&#10;Stacktrace:&#10;Symbols not available. Dumping unresolved backtrace:&#10;&#09;(No symbol) [0x7ff72f8d2c85]&#10;&#09;(No symbol) [0x7ff72f7d4b20]&#10;[+22 more lines; full report in element text]">browser = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="4af89b7d9c42a48cc4fd5b0f4b832c3c")&gt;
+label = 'Profile', target_id = 'view-profile'
+
+    @pytest.mark.dashboard
+    @pytest.mark.parametrize("label,target_id", NAVIGATION_CASES)
+    def test_dashboard_navigation_opens_target_view(browser, label, target_id):
+        open_page(browser, "index.html")
+&gt;       click(browser, (By.LINK_TEXT, label))
+
+selenium_tests\test_urbanrise_selenium.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+selenium_tests\test_urbanrise_selenium.py:22: in click
+    wait_for(browser).until(EC.element_to_be_clickable(locator)).click()
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:94: in click
+    self._execute(Command.CLICK_ELEMENT)
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webelement.py:395: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\webdriver.py:347: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x00000242CCAF96A0&gt;
+response = {'status': 400, 'value': '{"value":{"error":"element click intercepted","message":"element click intercepted: Element ...2f7ded64]\\n\\t(No symbol) [0x7ff72f7c796c]\\n\\t(No symbol) [0x7ffae477dda7]\\n\\t(No symbol) [0x7ffae50d9c6c]\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -&gt; None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "&lt;anonymous&gt;")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "&lt;anonymous&gt;")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.ElementClickInterceptedException: Message: element click intercepted: Element &lt;a href="#" class="nav-item" onclick="navigate('profile', this)"&gt;...&lt;/a&gt; is not clickable at point (129, 398). Other element would receive the click: &lt;div id="splashScreen" class="splash-screen"&gt;...&lt;/div&gt;
+E         (Session info: chrome=158.0.8127.108)
+E       Stacktrace:
+E       Symbols not available. Dumping unresolved backtrace:
+E       	(No symbol) [0x7ff72f8d2c85]
+E       	(No symbol) [0x7ff72f7d4b20]
+E       	(No symbol) [0x7ff72f644313]
+E       	(No symbol) [0x7ff72fe55a42]
+E       	(No symbol) [0x7ff72fe5405a]
+E       	(No symbol) [0x7ff72fe51f4f]
+E       	(No symbol) [0x7ff72fe516e0]
+E       	(No symbol) [0x7ff72fe46362]
+E       	(No symbol) [0x7ff72fe62b4a]
+E       	(No symbol) [0x7ff72fe45da9]
+E       	(No symbol) [0x7ff72fe45d40]
+E       	(No symbol) [0x7ff72f678551]
+E       	(No symbol) [0x7ff72f65d3f1]
+E       	(No symbol) [0x7ff72f65e723]
+E       	(No symbol) [0x7ff72fd36cdf]
+E       	(No symbol) [0x7ff72fd583b8]
+E       	(No symbol) [0x7ff72fd4ca88]
+E       	(No symbol) [0x7ff72f9faede]
+E       	(No symbol) [0x7ff72f7e4003]
+E       	(No symbol) [0x7ff72f7debd4]
+E       	(No symbol) [0x7ff72f7ded64]
+E       	(No symbol) [0x7ff72f7c796c]
+E       	(No symbol) [0x7ffae477dda7]
+E       	(No symbol) [0x7ffae50d9c6c]
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\site-packages\selenium\webdriver\remote\errorhandler.py:229: ElementClickInterceptedException</failure></testcase><testcase classname="test_urbanrise_selenium" name="test_login_layout_has_no_horizontal_overflow[320-568]" time="0.628" /><testcase classname="test_urbanrise_selenium" name="test_login_layout_has_no_horizontal_overflow[360-640]" time="0.640" /><testcase classname="test_urbanrise_selenium" name="test_login_layout_has_no_horizontal_overflow[375-667]" time="0.713" /><testcase classname="test_urbanrise_selenium" name="test_login_layout_has_no_horizontal_overflow[390-844]" time="0.613" /><testcase classname="test_urbanrise_selenium" name="test_login_layout_has_no_horizontal_overflow[412-915]" time="0.626" /><testcase classname="test_urbanrise_selenium" name="test_login_layout_has_no_horizontal_overflow[768-1024]" time="0.299" /><testcase classname="test_urbanrise_selenium" name="test_login_layout_has_no_horizontal_overflow[820-1180]" time="0.292" /><testcase classname="test_urbanrise_selenium" name="test_login_layout_has_no_horizontal_overflow[1024-768]" time="0.259" /><testcase classname="test_urbanrise_selenium" name="test_login_layout_has_no_horizontal_overflow[1280-720]" time="0.264" /><testcase classname="test_urbanrise_selenium" name="test_login_layout_has_no_horizontal_overflow[1440-900]" time="0.285" /><testcase classname="test_urbanrise_selenium" name="test_complaint_layout_has_no_horizontal_overflow[320-568]" time="0.626" /><testcase classname="test_urbanrise_selenium" name="test_complaint_layout_has_no_horizontal_overflow[360-640]" time="0.618" /><testcase classname="test_urbanrise_selenium" name="test_complaint_layout_has_no_horizontal_overflow[375-667]" time="0.633" /><testcase classname="test_urbanrise_selenium" name="test_complaint_layout_has_no_horizontal_overflow[390-844]" time="0.874" /><testcase classname="test_urbanrise_selenium" name="test_complaint_layout_has_no_horizontal_overflow[412-915]" time="0.632" /><testcase classname="test_urbanrise_selenium" name="test_complaint_layout_has_no_horizontal_overflow[768-1024]" time="0.275" /><testcase classname="test_urbanrise_selenium" name="test_complaint_layout_has_no_horizontal_overflow[820-1180]" time="0.395" /><testcase classname="test_urbanrise_selenium" name="test_complaint_layout_has_no_horizontal_overflow[1024-768]" time="0.266" /><testcase classname="test_urbanrise_selenium" name="test_complaint_layout_has_no_horizontal_overflow[1280-720]" time="0.329" /><testcase classname="test_urbanrise_selenium" name="test_complaint_layout_has_no_horizontal_overflow[1440-900]" time="0.281" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[&lt;script&gt;alert(1)&lt;/script&gt;]" time="2.084" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[' OR '1'='1]" time="1.917" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[&quot; onmouseover=&quot;alert(1)]" time="1.895" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[&lt;img src=x onerror=alert(1)&gt;]" time="1.505" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[../../../../etc/passwd]" time="2.046" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[%3Cscript%3Ealert(1)%3C/script%3E]" time="1.967" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[javascript:alert(1)]" time="1.903" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[{{7*7}}]" time="1.813" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[${7*7}]" time="2.018" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[Robert'); DROP TABLE users;--]" time="1.430" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[\x00]" time="1.214" /><testcase classname="test_urbanrise_selenium" name="test_login_does_not_execute_untrusted_input[payload11]" time="4.207" /><testcase classname="test_urbanrise_selenium" name="test_login_with_enter_submits_credentials" time="1.779" /><testcase classname="test_urbanrise_selenium" name="test_login_with_valid_credentials_redirects_to_dashboard" time="2.930" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_duplicate_email" time="4.993" /><testcase classname="test_urbanrise_selenium" name="test_signup_rejects_mismatched_passwords" time="11.610" /><testcase classname="test_urbanrise_selenium" name="test_complaint_requires_every_field" time="1.424" /><testcase classname="test_urbanrise_selenium" name="test_dashboard_redirects_to_login_when_not_authenticated" time="12.333" /></testsuite></testsuites>

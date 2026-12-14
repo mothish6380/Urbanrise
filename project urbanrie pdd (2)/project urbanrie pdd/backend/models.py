@@ -1,12 +1,13 @@
 from sqlalchemy import Column, Integer, String
 from database import Base
 
+
 class User(Base):
     __tablename__ = "users"
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     name = Column(String)
     email = Column(String, unique=True, index=True)
-    role = Column(String, default="guard")  # 'admin', 'guard'
+    role = Column(String, default="resident")
     otp = Column(String, default=None)
     otp_expiry = Column(String, default=None)
 
@@ -69,7 +70,7 @@ class Staff(Base):
     date = Column(String)
 
     def to_dict(self):
-        return {"id": self.id, "empId": self.empId, "passcode": self.passcode, "name": self.name, "role": self.role, "category": self.category, "inTime": self.inTime, "outTime": self.outTime, "dutyHours": self.dutyHours, "contact": self.contact, "status": self.status, "avatar": self.avatar, "date": self.date}
+        return {"id": self.id, "empId": self.empId, "name": self.name, "role": self.role, "category": self.category, "inTime": self.inTime, "outTime": self.outTime, "dutyHours": self.dutyHours, "contact": self.contact, "status": self.status, "avatar": self.avatar, "date": self.date}
 
 class GuestPass(Base):
     __tablename__ = "guest_passes"

@@ -2,8 +2,9 @@ name: Urbanrise QA Report
 
 on:
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,59 +24,151 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Install test dependencies
+      - name: Prepare clean report directory
+        run: |
+          mkdir -p Testing/Reports
+          python - <<'PY'
+          from pathlib import Path
+
+          reports = Path("Testing/Reports")
+          generated_extensions = {".csv", ".xml", ".log", ".html", ".xlsx"}
+          for path in reports.iterdir():
+              if path.is_file() and path.suffix.lower() in generated_extensions:
+                  path.unlink()
+          PY
+
+      - name: Confirm headless browser availability
+        run: google-chrome --version
+
+      - name: Check and enable KVM for Appium
+        id: kvm
+        if: runner.os == 'Linux'
+        run: |
+          if [ ! -c /dev/kvm ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "KVM is unavailable; Android tests will be recorded as blocked."
+            exit 0
+          fi
+          if sudo chmod 666 /dev/kvm; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "KVM permissions could not be enabled; Android tests will be recorded as blocked."
+          fi
+
+      - name: Install backend and QA dependencies
+        id: dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r selenium_tests/requirements.txt
+          python -m pip install -r Testing/requirements.txt
+          python -m pip install -r "project urbanrie pdd (2)/project urbanrie pdd/backend/requirements.txt"
+
+      - name: Install Appium Python dependencies when available
+        id: appium_dependencies
+        if: always() && steps.kvm.outputs.available == 'true' && steps.dependencies.outcome == 'success'
+        run: |
+          if [ ! -f appium_tests/requirements.txt ] || [ ! -f appium_tests/test_mobile_web.py ]; then
+            echo "suite_available=false" >> "$GITHUB_OUTPUT"
+            echo "Appium test sources are absent from this checkout; recording them as blocked."
+            exit 0
+          fi
           python -m pip install -r appium_tests/requirements.txt
-          python -m pip install -r load_tests/requirements.txt
-          python -m pip install -r reports/requirements.txt
+          echo "suite_available=true" >> "$GITHUB_OUTPUT"
 
-      - name: Install backend dependencies
-        run: python -m pip install -r "project urbanrie pdd (2)/project urbanrie pdd/backend/requirements.txt"
-
-      - name: Start backend
-        working-directory: project urbanrie pdd (2)/project urbanrie pdd/backend
-        run: |
-          python main.py > backend.log 2>&1 &
-          echo $! > backend.pid
-          for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:8000/ >/dev/null; then
-              exit 0
-            fi
-            sleep 2
-          done
-          cat backend.log
-          exit 1
-
-      - name: Run Selenium tests
-        id: selenium
-        continue-on-error: true
-        env:
-          URBANRISE_BASE_URL: http://127.0.0.1:8000
-        run: |
-          python -m pytest selenium_tests \
-            --junitxml=reports/selenium-results.xml \
-            -q
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
-
-      - name: Set up Node.js
+      - name: Set up Node.js for Appium
+        id: appium_node
+        if: always() && steps.kvm.outputs.available == 'true' && steps.appium_dependencies.outputs.suite_available == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Install Appium
+      - name: Install Appium server and Android driver
+        id: appium_server
+        if: always() && steps.kvm.outputs.available == 'true' && steps.appium_dependencies.outputs.suite_available == 'true' && steps.appium_node.outcome == 'success'
         run: |
           npm install --global appium@2
           appium driver install uiautomator2
 
-      - name: Enable KVM
+      - name: Run backend API tests
+        if: always() && steps.dependencies.outcome == 'success'
+        working-directory: project urbanrie pdd (2)/project urbanrie pdd/backend
+        env:
+          SECRET_KEY: test-only-secret-key
+          DATABASE_URL: sqlite:///${{ runner.temp }}/urbanrise-backend-ci.db
+          APP_ENV: test
+          SEED_DEMO_DATA: "0"
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
+          python -m pytest tests \
+            --junitxml="$GITHUB_WORKSPACE/Testing/Reports/backend-api-results.xml" \
+            -q
 
-      - name: Start Android emulator
+      - name: Start backend
+        id: backend
+        if: always() && steps.dependencies.outcome == 'success'
+        working-directory: project urbanrie pdd (2)/project urbanrie pdd/backend
+        env:
+          SECRET_KEY: test-only-secret-key
+          DATABASE_URL: sqlite:///${{ runner.temp }}/urbanrise-web-ci.db
+          APP_ENV: test
+          SEED_DEMO_DATA: "0"
+        run: |
+          python main.py > "$RUNNER_TEMP/urbanrise-backend.log" 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/ >/dev/null; then
+              echo "available=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "available=false" >> "$GITHUB_OUTPUT"
+          echo "Backend did not become available; dependent checks may fail or remain unexecuted."
+          exit 1
+
+      - name: Run Selenium suites
+        if: always() && steps.dependencies.outcome == 'success' && steps.backend.outputs.available == 'true'
+        env:
+          URBANRISE_BASE_URL: http://127.0.0.1:8000
+          SELENIUM_HEADLESS: "1"
+        run: |
+          set +e
+          python -m pytest selenium_tests Testing/Selenium \
+            --junitxml=Testing/Reports/selenium-results.xml \
+            -q > Testing/Reports/selenium.log 2>&1
+          test_exit=$?
+          tail -n 100 Testing/Reports/selenium.log
+          exit "$test_exit"
+
+      - name: Run APM checks when backend is available
+        if: always() && steps.dependencies.outcome == 'success' && steps.backend.outputs.available == 'true'
+        env:
+          DATABASE_URL: sqlite:///${{ runner.temp }}/urbanrise-web-ci.db
+        run: |
+          set +e
+          python Testing/APM/performance_monitor.py \
+            --url http://127.0.0.1:8000 \
+            --port 8000 \
+            --output Testing/Reports/apm_checks.csv \
+            > Testing/Reports/apm.log 2>&1
+          test_exit=$?
+          cat Testing/Reports/apm.log
+          exit "$test_exit"
+
+      - name: Run safe localhost Locust stages
+        if: always() && steps.dependencies.outcome == 'success' && steps.backend.outputs.available == 'true'
+        run: |
+          set +e
+          python Testing/LoadTesting/run_stages.py \
+            --host http://127.0.0.1:8000 \
+            --stages 1,5,10 \
+            --duration 10 \
+            > Testing/Reports/load.log 2>&1
+          test_exit=$?
+          cat Testing/Reports/load.log
+          exit "$test_exit"
+
+      - name: Run Appium tests inside the Android emulator
+        id: appium_emulator
+        if: always() && steps.kvm.outputs.available == 'true' && steps.dependencies.outcome == 'success' && steps.backend.outputs.available == 'true' && steps.appium_dependencies.outputs.suite_available == 'true' && steps.appium_server.outcome == 'success'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -83,73 +176,87 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: true
-          script: echo "Android emulator ready"
-
-      - name: Start Appium
-        run: |
-          appium server --address 127.0.0.1 --port 4723 --base-path /wd/hub > appium.log 2>&1 &
-          echo $! > appium.pid
-          for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:4723/wd/hub/status >/dev/null; then
-              exit 0
+          script: |
+            appium server --address 127.0.0.1 --port 4723 --base-path /wd/hub > Testing/Reports/appium-server.log 2>&1 &
+            ready=false
+            for attempt in {1..30}; do
+              if curl --fail --silent http://127.0.0.1:4723/wd/hub/status >/dev/null; then
+                ready=true
+                break
+              fi
+              sleep 2
+            done
+            if [ "$ready" != "true" ]; then
+              tail -n 100 Testing/Reports/appium-server.log
+              exit 1
             fi
-            sleep 2
-          done
-          cat appium.log
-          exit 1
+            set +e
+            URBANRISE_BASE_URL=http://10.0.2.2:8000 APPIUM_URL=http://127.0.0.1:4723/wd/hub \
+              python -m pytest appium_tests --junitxml=Testing/Reports/appium-results.xml -q \
+              > Testing/Reports/appium.log 2>&1
+            test_exit=$?
+            tail -n 100 Testing/Reports/appium.log
+            exit "$test_exit"
 
-      - name: Run Appium tests
-        id: appium
-        continue-on-error: true
+      - name: Record Appium tests as blocked when emulator is unavailable
+        if: always() && steps.appium_emulator.outcome == 'skipped'
         env:
-          URBANRISE_BASE_URL: http://10.0.2.2:8000
+          KVM_AVAILABLE: ${{ steps.kvm.outputs.available }}
+          APP_BACKEND_AVAILABLE: ${{ steps.backend.outputs.available }}
+          APP_SUITE_AVAILABLE: ${{ steps.appium_dependencies.outputs.suite_available }}
         run: |
-          python -m pytest appium_tests \
-            --junitxml=reports/appium-results.xml \
-            -q
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          python - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
 
-      - name: Run load tests
-        id: load
-        continue-on-error: true
-        run: |
-          locust --headless \
-            --users 10 \
-            --spawn-rate 2 \
-            --run-time 30s \
-            --host http://127.0.0.1:8000 \
-            --csv reports/load \
-            --only-summary
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          path = Path("Testing/Reports/appium-results.xml")
+          if not path.exists():
+              if os.environ.get("KVM_AVAILABLE") != "true":
+                  reason = "Linux KVM is unavailable on this runner."
+              elif os.environ.get("APP_BACKEND_AVAILABLE") != "true":
+                  reason = "The local test backend did not start."
+              elif os.environ.get("APP_SUITE_AVAILABLE") != "true":
+                  reason = "Appium test sources or dependencies are unavailable."
+              else:
+                  reason = "Appium setup did not complete."
 
-      - name: Generate combined Excel QA report
+              tests = (
+                  "test_mobile_login_page_loads",
+                  "test_mobile_login_rejects_empty_credentials",
+                  "test_mobile_complaint_page_loads",
+              )
+              suite = ET.Element("testsuite", {
+                  "name": "appium_tests.test_mobile_web",
+                  "tests": str(len(tests)),
+                  "failures": "0",
+                  "errors": "0",
+                  "skipped": str(len(tests)),
+                  "time": "0",
+              })
+              for name in tests:
+                  case = ET.SubElement(suite, "testcase", {
+                      "classname": "appium_tests.test_mobile_web",
+                      "name": name,
+                      "time": "0",
+                  })
+                  ET.SubElement(case, "skipped", {"message": reason})
+              path.parent.mkdir(parents=True, exist_ok=True)
+              ET.ElementTree(suite).write(path, encoding="utf-8", xml_declaration=True)
+          PY
+
+      - name: Generate Excel and HTML reports
         if: always()
-        run: python reports/generate_qa_report.py
+        run: |
+          python Testing/generate_report.py \
+            > Testing/Reports/report-generation.log 2>&1
+          cat Testing/Reports/report-generation.log
 
-      - name: Upload QA report
+      - name: Upload QA results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Urbanrise-QA-Report
-          path: |
-            reports/Urbanrise_QA_Report.xlsx
-            reports/selenium-results.xml
-            reports/appium-results.xml
-            reports/load_stats.csv
-            reports/load_failures.csv
-            reports/load_exceptions.csv
+          path: Testing/Reports/
           if-no-files-found: warn
           retention-days: 30
-
-      - name: Fail when a test suite fails
-        if: always()
-        env:
-          SELENIUM_EXIT_CODE: ${{ steps.selenium.outputs.exit_code }}
-          APPIUM_EXIT_CODE: ${{ steps.appium.outputs.exit_code }}
-          LOAD_EXIT_CODE: ${{ steps.load.outputs.exit_code }}
-        run: |
-          if [ "${SELENIUM_EXIT_CODE:-1}" != "0" ] ||
-             [ "${APPIUM_EXIT_CODE:-1}" != "0" ] ||
-             [ "${LOAD_EXIT_CODE:-1}" != "0" ]; then
-            exit 1
-          fi

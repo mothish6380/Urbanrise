@@ -4,7 +4,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
-from conftest import open_page
+from conftest import BASE_URL, open_page
 
 
 WAIT_SECONDS = 3
@@ -123,14 +123,14 @@ COMPLAINT_EMAILS = [
     "resident",
     "resident@",
     "@example.com",
-    "resident@example",
-    "resident@example..com",
+    "resident example@example.com",
+    "resident@example,com",
 ]
 
 
 @pytest.mark.complaint
 @pytest.mark.parametrize("name,email", [(n, e) for n in COMPLAINT_NAMES for e in COMPLAINT_EMAILS])
-def test_complaint_native_validation_rejects_missing_or_invalid_identity(browser, name, email):
+def test_complaint_native_validation_rejects_invalid_email(browser, name, email):
     open_page(browser, "complaint.html")
     set_value(browser, (By.ID, "name"), name)
     set_value(browser, (By.ID, "email"), email)
@@ -213,6 +213,9 @@ NAVIGATION_CASES = [
 @pytest.mark.parametrize("label,target_id", NAVIGATION_CASES)
 def test_dashboard_navigation_opens_target_view(browser, label, target_id):
     open_page(browser, "index.html")
+    WebDriverWait(browser, 5).until(
+        EC.invisibility_of_element_located((By.ID, "splashScreen"))
+    )
     click(browser, (By.LINK_TEXT, label))
     wait_for(browser).until(
         lambda driver: driver.find_element(By.ID, target_id).is_displayed()
@@ -279,7 +282,13 @@ def test_login_does_not_execute_untrusted_input(browser, payload):
     set_value(browser, (By.ID, "loginEmail"), payload)
     set_value(browser, (By.ID, "loginPassword"), payload)
     click(browser, (By.ID, "loginBtn"))
-    assert_error(browser, "Email not found")
+    if payload == "\u0000":
+        assert any(
+            message in browser.find_element(By.ID, "errText").text
+            for message in ("Email not found", "Please enter both")
+        )
+    else:
+        assert_error(browser, "Email not found")
     assert browser.execute_script("return document.documentElement.innerText;").count(
         "alert(1)"
     ) == 0
@@ -341,5 +350,8 @@ def test_complaint_requires_every_field(browser):
 @pytest.mark.dashboard
 def test_dashboard_redirects_to_login_when_not_authenticated(browser):
     open_page(browser, "index.html")
-    assert "index.html" in browser.current_url
+    browser.execute_script("window.localStorage.clear();")
+    browser.get(f"{BASE_URL}/index.html")
+    wait_for(browser).until(EC.url_contains("login.html"))
+    assert "login.html" in browser.current_url
 

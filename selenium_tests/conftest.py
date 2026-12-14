@@ -23,7 +23,7 @@ def browser():
 
 
 def open_page(browser, path):
-    browser.get(f"{BASE_URL}/{path}")
+    browser.get(BASE_URL)
     browser.execute_script(
         """
         window.localStorage.clear();
@@ -34,6 +34,11 @@ def open_page(browser, path):
                              name: 'Admin',
                              phone: ''}])
         );
+        window.localStorage.setItem('token', 'ui-test-token');
+        window.localStorage.setItem('role', 'admin');
+        window.localStorage.setItem('username', 'admin@urbanrise.com');
+        window.localStorage.setItem('fullname', 'Admin');
         """
     )
+    browser.get(f"{BASE_URL}/{path}")
     assert browser.current_url.startswith(BASE_URL)
