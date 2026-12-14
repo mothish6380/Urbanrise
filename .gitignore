@@ -34,3 +34,16 @@ env/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+~$*.xlsx
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/

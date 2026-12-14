@@ -26,7 +26,7 @@ def test_unauthenticated_dashboard_redirects_to_login(browser):
 
 def test_public_complaint_link_from_login_page(browser):
     open_page(browser, "login.html")
-    browser.find_element(By.LINK_TEXT, "Submit a Complaint").click()
+    browser.find_element(By.CSS_SELECTOR, "a[href='complaint.html']").click()
     wait_for(browser).until(EC.url_contains("complaint.html"))
     assert browser.find_element(By.ID, "complaintForm").is_displayed()
 

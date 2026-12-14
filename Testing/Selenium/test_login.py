@@ -55,18 +55,27 @@ def test_login_accepts_enter_key(browser):
 
 def test_forgot_password_view_can_return_to_login(browser):
     open_page(browser, "login.html")
-    browser.find_element(By.LINK_TEXT, "Forgot Password?").click()
-    assert browser.find_element(By.ID, "forgotPasswordStep").is_displayed()
+    link = wait_for(browser).until(
+        EC.element_to_be_clickable((By.CSS_SELECTOR, "a[onclick='showForgotPassword()']"))
+    )
+    link.click()
+    wait_for(browser).until(
+        EC.visibility_of_element_located((By.ID, "forgotPasswordStep"))
+    )
     browser.find_element(
         By.XPATH, "//button[contains(., 'Back to Login')]"
     ).click()
-    assert browser.find_element(By.ID, "loginStep").is_displayed()
+    wait_for(browser).until(
+        EC.visibility_of_element_located((By.ID, "loginStep"))
+    )
 
 
 def test_login_page_has_required_controls(browser):
     open_page(browser, "login.html")
     for element_id in ("loginEmail", "loginPassword", "loginBtn", "toggleLink"):
-        assert browser.find_element(By.ID, element_id).is_displayed()
+        wait_for(browser).until(
+            EC.visibility_of_element_located((By.ID, element_id))
+        )
 
 
 def test_logout_clears_session_and_returns_to_login(browser):

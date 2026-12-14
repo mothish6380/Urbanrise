@@ -15,7 +15,7 @@ from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = Path(__file__).resolve().parent / "Reports"
-OUTPUT = REPORTS / "Website_Complete_Testing_Report.xlsx"
+OUTPUT = ROOT / "reports" / "Website_Complete_Testing_Report.xlsx"
 HEADERS = [
     "Test Case ID", "Module", "Test Scenario", "Test Description",
     "Preconditions", "Test Steps", "Test Data", "Expected Result",
@@ -66,32 +66,18 @@ def _read_junit(path):
 
 
 def _selenium_results():
-    candidates = [
-        REPORTS / "selenium-results.xml",
-        ROOT / "reports" / "selenium-results.xml",
-        ROOT / "reports" / "selenium-results-verified.xml",
-        ROOT / "reports" / "selenium-navigation-results.xml",
-    ]
+    path = REPORTS / "selenium-results.xml"
     results = {}
     sources = []
-    for path in candidates:
-        if not path.exists():
-            continue
+    if path.exists():
         try:
             cases = _read_junit(path)
         except ET.ParseError as exc:
             print(f"Skipping invalid JUnit file {path}: {exc}", file=sys.stderr)
-            continue
-        if cases:
-            sources.append(path.name)
-            results.update((case["key"], case) for case in cases)
-
-    # A focused rerun after waiting for the real dashboard splash replaces its
-    # earlier intercepted-click results without pretending the whole suite reran.
-    focused = ROOT / "reports" / "selenium-navigation-results.xml"
-    if focused.exists():
-        for case in _read_junit(focused):
-            results[case["key"]] = case
+        else:
+            if cases:
+                sources.append(path.name)
+                results.update((case["key"], case) for case in cases)
 
     cases = []
     for index, case in enumerate(results.values(), 1):
@@ -259,6 +245,26 @@ def _fallback_selenium_cases():
         ("Security", "Untrusted login input", "Submit a script-like string as login input."),
         ("Media", "Photo capture control", "Inspect camera-capture controls for staff or guests."),
         ("Media", "File upload availability", "Check whether a file-input upload control exists."),
+        ("Guest pass", "Guest email validation", "Submit a malformed guest email address."),
+        ("Guest pass", "Missing guest unit", "Attempt to save a guest pass without an apartment unit."),
+        ("Guest pass", "Missing visit date", "Attempt to save a guest pass without a valid date."),
+        ("Staff", "Missing staff name", "Attempt to create staff without a name."),
+        ("Staff", "Missing staff category", "Attempt to create staff without a category."),
+        ("Staff", "Missing staff contact", "Attempt to create staff without contact data."),
+        ("Attendance", "Invalid verification code", "Enter a non-numeric attendance verification code."),
+        ("Attendance", "Missing staff selection", "Attempt to mark attendance without selecting staff."),
+        ("Complaints", "Invalid complaint status", "Try saving a status outside the supported status set."),
+        ("Complaints", "Search complaint text", "Search the complaints view for a resident or category."),
+        ("Buildings", "Search unknown block", "Search for a block name that does not exist."),
+        ("Buildings", "Open block breadcrumb", "Use the breadcrumb to return to the building list."),
+        ("Profile", "Save valid profile name", "Save a non-empty profile name."),
+        ("Profile", "Edit profile phone", "Save an updated profile phone number."),
+        ("Session", "Remove token", "Clear the browser token and reload the dashboard."),
+        ("Session", "Unknown token", "Load the dashboard with a fake non-empty token."),
+        ("Navigation", "Mobile sidebar open", "Open the sidebar using the mobile navigation button."),
+        ("Navigation", "Mobile sidebar close", "Close the mobile sidebar after opening it."),
+        ("Accessibility", "Login field labels", "Inspect labels associated with login inputs."),
+        ("Accessibility", "Complaint field labels", "Inspect labels associated with complaint inputs."),
     ]
     for module, scenario, steps in operations:
         cases.append(_planned_case(
@@ -335,17 +341,17 @@ def _apm_cases():
 
 
 LOAD_CHECKS = [
-    ("Total requests", "At least one request completed.", lambda m: m["requests"] > 0),
-    ("Request failures", "No Locust request failures.", lambda m: m["failures"] == 0 and m["requests"] > 0),
-    ("Average response time", "Average response time below 1000 ms.", lambda m: m["avg_ms"] < 1000 and m["requests"] > 0),
-    ("Minimum response time", "Minimum response time was measured.", lambda m: m["requests"] > 0),
-    ("Maximum response time", "Maximum response time below 5000 ms.", lambda m: m["max_ms"] < 5000 and m["requests"] > 0),
-    ("95th percentile response time", "P95 response time below 1500 ms.", lambda m: m["p95_ms"] < 1500 and m["requests"] > 0),
-    ("Requests per second", "Positive throughput was measured.", lambda m: m["rps"] > 0),
-    ("Failure percentage", "Failure rate below 1%.", lambda m: m["failure_rate"] < 0.01 and m["requests"] > 0),
-    ("Login page under load", "Login page served requests without failures.", lambda m: m["login_requests"] > 0 and m["login_failures"] == 0),
-    ("Complaint page under load", "Complaint page served requests without failures.", lambda m: m["complaint_requests"] > 0 and m["complaint_failures"] == 0),
-    ("Protected API under load", "Protected API returned the expected 401 without Locust failures.", lambda m: m["api_requests"] > 0 and m["api_failures"] == 0),
+    ("Total requests", "At least one request completed.", lambda m: m["requests"] > 0, None),
+    ("Request failures", "No Locust request failures.", lambda m: m["failures"] == 0 and m["requests"] > 0, None),
+    ("Average response time", "Average response time below 1000 ms.", lambda m: m["avg_ms"] < 1000 and m["requests"] > 0, None),
+    ("Minimum response time", "Minimum response time was measured.", lambda m: m["requests"] > 0, None),
+    ("Maximum response time", "Maximum response time below 5000 ms.", lambda m: m["max_ms"] < 5000 and m["requests"] > 0, None),
+    ("95th percentile response time", "P95 response time below 1500 ms.", lambda m: m["p95_ms"] < 1500 and m["requests"] > 0, None),
+    ("Requests per second", "Positive throughput was measured.", lambda m: m["rps"] > 0, None),
+    ("Failure percentage", "Failure rate below 1%.", lambda m: m["failure_rate"] < 0.01 and m["requests"] > 0, None),
+    ("Login page under load", "Login page served requests without failures.", lambda m: m["login_requests"] > 0 and m["login_failures"] == 0, lambda m: m["login_requests"]),
+    ("Complaint page under load", "Complaint page served requests without failures.", lambda m: m["complaint_requests"] > 0 and m["complaint_failures"] == 0, lambda m: m["complaint_requests"]),
+    ("Protected API under load", "Protected API returned the expected 401 without Locust failures.", lambda m: m["api_requests"] > 0 and m["api_failures"] == 0, lambda m: m["api_requests"]),
 ]
 
 
@@ -382,9 +388,10 @@ def _load_cases():
             elif "api/blocks" in name:
                 metrics["api_requests"] = count
                 metrics["api_failures"] = fail_count
-        for check_name, expected, evaluate in LOAD_CHECKS:
+        for check_name, expected, evaluate, observation_count in LOAD_CHECKS:
             index = len(cases) + 1
-            executed = stage is not None and metrics["requests"] > 0
+            observed = observation_count is None or observation_count(metrics) > 0
+            executed = stage is not None and metrics["requests"] > 0 and observed
             status = "Pass" if executed and evaluate(metrics) else (
                 "Fail" if executed else ("Blocked" if users == 50 else "Not Executed")
             )
@@ -534,12 +541,25 @@ def _execution_rows(selenium, selenium_sources, apm, load):
         rows.append({
             "Category": "Backend API",
             "Source": backend_xml.name,
-            "Executed Cases": len(cases),
+            "Executed Cases": sum(case["status"] in ("Pass", "Fail") for case in cases),
             "Passed": sum(case["status"] == "Pass" for case in cases),
             "Failed": sum(case["status"] == "Fail" for case in cases),
             "Blocked": sum(case["status"] == "Blocked" for case in cases),
             "Not Executed": 0,
             "Notes": "Existing backend API suite; isolated test database.",
+        })
+    appium_xml = ROOT / "Testing" / "Reports" / "appium-results.xml"
+    if appium_xml.exists():
+        cases = _read_junit(appium_xml)
+        rows.append({
+            "Category": "Appium",
+            "Source": appium_xml.name,
+            "Executed Cases": sum(case["status"] in ("Pass", "Fail") for case in cases),
+            "Passed": sum(case["status"] == "Pass" for case in cases),
+            "Failed": sum(case["status"] == "Fail" for case in cases),
+            "Blocked": sum(case["status"] == "Blocked" for case in cases),
+            "Not Executed": 0,
+            "Notes": "Existing Android Chrome/Appium suite.",
         })
     return rows
 
@@ -658,6 +678,7 @@ def generate():
     ])
     _style_table(execution_sheet, HEADER_COLORS[execution_sheet.title])
 
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     output = OUTPUT
     try:
         workbook.save(output)

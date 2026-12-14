@@ -1,5 +1,6 @@
 import pytest
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 
 from conftest import open_page, wait_for
 
@@ -69,9 +70,21 @@ def test_profile_rejects_blank_full_name(browser):
         )
     )
     browser.execute_script("navigate('profile', null)")
-    name = browser.find_element(By.ID, "editProfileName")
+    wait_for(browser).until(
+        EC.visibility_of_element_located((By.ID, "view-profile"))
+    )
+    name = wait_for(browser).until(
+        EC.visibility_of_element_located((By.ID, "editProfileName"))
+    )
+    wait_for(browser).until(
+        lambda driver: name.get_attribute("value") == "Admin"
+    )
     name.clear()
-    browser.execute_script("saveProfileEdits()")
-    assert "Full name is required" in browser.find_element(
-        By.ID, "profileEditMsg"
-    ).text
+    wait_for(browser).until(lambda driver: name.get_attribute("value") == "")
+    browser.find_element(
+        By.CSS_SELECTOR, "#view-profile button[onclick='saveProfileEdits()']"
+    ).click()
+    wait_for(browser).until(
+        lambda driver: "Full name is required"
+        in driver.find_element(By.ID, "profileEditMsg").text
+    )
